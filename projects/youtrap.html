@@ -8,41 +8,132 @@ permalink: /projects/youtrap/
   <a class="back-link" href="/projects/">&larr; Projects</a>
 
   <h1 class="pd-title">YouTrap: You&rsquo;re Trapped in the YouTube Filter Bubble</h1>
-  <p class="pd-meta">Data Visualization &middot; Human&ndash;AI Interaction &middot; Oct &ndash; Dec 2025</p>
-  <div class="pub-links">
-    <a href="/youtrap.pdf" target="_blank" rel="noopener noreferrer">Poster</a>
-  </div>
+  <p class="pd-meta">A Chrome extension that turns your YouTube viewing into topic bubbles, so you can see whether you are inside a filter bubble.</p>
+  <dl class="pd-facts">
+    <dt>Role</dt>
+    <dd>System &amp; Interface Designer &nbsp;&middot;&nbsp; User Researcher</dd>
+    <dt>Period</dt>
+    <dd>Oct 2025 &ndash; Dec 2025</dd>
+    <dt>Built with</dt>
+    <dd>React &nbsp;&middot;&nbsp; TypeScript &nbsp;&middot;&nbsp; D3 &nbsp;&middot;&nbsp; Chrome Extension</dd>
+  </dl>
 
-  <div class="pd-gallery">
-    <button type="button" class="gallery-open" data-gallery="/project/youtrap-3.jpg /project/youtrap-1.jpg /project/youtrap-2.jpg" data-start="1" aria-label="View YouTrap screenshot 2 of 3">
-      <img src="/project/youtrap-1.jpg" alt="">
-    </button>
-    <button type="button" class="gallery-open" data-gallery="/project/youtrap-3.jpg /project/youtrap-1.jpg /project/youtrap-2.jpg" data-start="2" aria-label="View YouTrap screenshot 3 of 3">
-      <img src="/project/youtrap-2.jpg" alt="">
+  <div class="pd-gallery pd-gallery--natural pd-gallery--plain" style="grid-template-columns: 1fr;">
+    <button type="button" class="gallery-open" data-gallery="/project/youtrap-views.jpg" data-start="0" aria-label="Enlarge the figure of YouTrap&rsquo;s main view, detail view and topic classification">
+      <img src="/project/youtrap-views.jpg" width="2490" height="1488" alt="The main view draws one bubble per topic, and the bubble&rsquo;s border conveys being trapped inside it. Selecting a topic opens the detail view, with links to the watched videos and a list of recommended videos. Videos are sorted into 12 topics. For People &amp; Society and Law &amp; Government, an additional layer tags each video by the social issue it addresses and by keywords such as country, program and person; tags describe what a video is about, not the creator&rsquo;s stance.">
     </button>
   </div>
 
   <h2 class="pd-heading">Overview</h2>
-  <p>YouTrap is a Chrome extension that helps YouTube users recognize and reflect on potential filter bubbles by visualizing their viewing habits and recommended content. It aims to make patterns of personalization visible and encourage awareness of how users&rsquo; information exposure may be shaped.</p>
+  <p><strong>Motivation.</strong> YouTube users have limited visibility into how personalized recommendations relate to their viewing habits. In our pilot survey of 12 users, 10 reported having experienced a filter bubble, yet only one was familiar with the concept. This motivated us to help users inspect their own content environment.</p>
+  <p><strong>Approach.</strong> YouTrap visualizes viewing patterns to explore whether seeing them helps users recognize a filter bubble. It groups watched videos into 12 topics, with bubble sizes reflecting video counts or accumulated watch time. Larger bubbles reveal which topics dominate a user&rsquo;s viewing, while a recommended-video list lets users inspect what YouTube suggests.</p>
+  <p><strong>Result.</strong> In a short study with 12 users on their own YouTube accounts, participants reported noticing previously unrecognized viewing habits. Viewing diversity was positively correlated with recommendation diversity, suggesting that users with narrower viewing patterns also received less diverse recommendations.</p>
 
-  <h2 class="pd-heading">Key Features</h2>
+  <h2 class="pd-heading">My Role</h2>
+  <p>YouTrap was a 4-person team project.</p>
   <ul>
-    <li><strong>Topic-Based Bubbles:</strong> Visualizes viewing patterns by topic, with bubble sizes representing watch counts or accumulated watch time.</li>
-    <li><strong>Content Exploration:</strong> Lets users explore watched videos and related recommendations within each topic.</li>
-    <li><strong>Long-Term History:</strong> Supports exploration of historical viewing patterns through Google Takeout, with data stored locally.</li>
+    <li><strong>System &amp; Interface Designer:</strong> took part in planning the system, defined the 12-topic taxonomy from related literature, and designed the entire interface, from the bubble main view to the topic detail view.</li>
+    <li><strong>User Researcher:</strong> designed and ran the user study with my teammates, with 12 participants using their own YouTube accounts.</li>
   </ul>
 
-  <h2 class="pd-heading">Evaluation &amp; Findings</h2>
-  <p>We conducted a pilot study and an exploratory user study, each with 12 participants.</p>
+  <h2 class="pd-heading">How YouTrap Works</h2>
+  <p>The pilot survey shaped three design decisions.</p>
   <ul>
-    <li><strong>Awareness Gap:</strong> 91.7% of pilot participants were unfamiliar with the concept of filter bubbles, although 83.3% reported experiencing them.</li>
-    <li><strong>Self-Reflection:</strong> Participants recognized previously unnoticed viewing habits and reflected on the relationship between their consumption patterns and recommendations.</li>
-    <li><strong>Viewing&ndash;Recommendation Relationship:</strong> The diversity of watched and recommended content showed a positive correlation (<em>r</em> = 0.72, <em>p</em> = .012).</li>
+    <li>Asked how they would use such a tool, most respondents chose checking whether they are in a filter bubble (7 of 12), so <strong>the system aims at awareness</strong> and does not try to change what people watch.</li>
+    <li>Asked which chart best represents a filter bubble, 70% chose <strong>a bubble chart</strong> over a treemap or a bar chart.</li>
+    <li>They named People &amp; Society and Law &amp; Government as the topics most likely to produce biased opinions, so <strong>those two get an extra layer</strong>.</li>
   </ul>
-  <p>These findings suggest that interactive visualization can support awareness and reflection, although its long-term effects on viewing behavior remain unexplored.</p>
+  <p>Bubbles are sized by how much you watched, by video count or by watch time. A Google Takeout file can be uploaded to see bubbles for months of viewing.</p>
 
-  <h2 class="pd-heading">My Contributions</h2>
-  <p>As part of a four-person team, I contributed to the project&rsquo;s concept development, visualization and interaction design, and user study.</p>
+  <h2 class="pd-heading">System Pipeline</h2>
+  <div class="pd-flow" role="img" aria-label="Pipeline diagram of the five steps listed below: YouTube, content.ts, background.ts, session storage and App.tsx, in that order">
+    <div class="pd-flow-step">
+      <div class="pd-flow-node">
+        <span class="pd-flow-num">1</span>
+        <svg class="pd-flow-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3.5"/><path class="is-solid" d="M10.3 9.4v5.2l4.4-2.6z"/></svg>
+        <span>YouTube</span>
+      </div>
+      <p class="pd-flow-cap">Watch</p>
+    </div>
+    <div class="pd-flow-step">
+      <div class="pd-flow-node">
+        <span class="pd-flow-num">2</span>
+        <code>content.ts</code>
+      </div>
+      <p class="pd-flow-cap">Extract</p>
+    </div>
+    <div class="pd-flow-step">
+      <div class="pd-flow-node">
+        <span class="pd-flow-num">3</span>
+        <code>background.ts</code>
+      </div>
+      <p class="pd-flow-cap">Process</p>
+    </div>
+    <div class="pd-flow-step">
+      <div class="pd-flow-node">
+        <span class="pd-flow-num">4</span>
+        <svg class="pd-flow-ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v6c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8V6"/><path d="M5 12v6c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8v-6"/></svg>
+        <span>Session storage</span>
+      </div>
+      <p class="pd-flow-cap">Store</p>
+    </div>
+    <div class="pd-flow-step">
+      <div class="pd-flow-node">
+        <span class="pd-flow-num">5</span>
+        <code>App.tsx</code>
+      </div>
+      <p class="pd-flow-cap">Render</p>
+    </div>
+  </div>
+  <ol>
+    <li><strong>Watch.</strong> The user watches YouTube as usual with the extension installed.</li>
+    <li><strong>Extract.</strong> A content script reads each watched video&rsquo;s information from the page.</li>
+    <li><strong>Process.</strong> A background script handles the extracted videos, and a lightweight model assigns each one to a topic.</li>
+    <li><strong>Store.</strong> Watched-video data stays in the browser&rsquo;s session storage. There is no server, which keeps viewing data private.</li>
+    <li><strong>Render.</strong> A React and D3 interface updates the bubbles and a donut chart in real time as watch time accumulates.</li>
+  </ol>
+
+  <h2 class="pd-heading">Evaluation</h2>
+  <p>12 YouTube users watched freely for about 20 minutes on their own logged-in accounts, then explored YouTrap and answered a survey.</p>
+  <p><strong>Participants noticed viewing habits they had not been aware of.</strong> They described recognizing their own viewing patterns, reflecting on habits they had not chosen consciously, and understanding better how recommendations form around what they watch.</p>
+  <p><strong>Recommendations followed viewing.</strong> For most participants the topics YouTube recommended closely matched the topics they watched, and the diversity of recommendations tracked the diversity of viewing (<em>r</em> = 0.72, <em>p</em> = 0.012). Survey items based on SUS and NASA-TLX indicated high usability and low cognitive load.</p>
+  <div class="pd-results">
+    <figure>
+      <div class="pd-results-grid">
+        <button type="button" class="gallery-open" data-gallery="/project/youtrap-result-watched.png /project/youtrap-result-recommended.png /project/youtrap-result-kl.png /project/youtrap-result-scatter.png /project/youtrap-result-likert.png" data-start="0" aria-label="Enlarge chart 1 of 5: distribution of watched diversity">
+          <img src="/project/youtrap-result-watched.png" width="912" height="576" loading="lazy" alt="Histogram of watched diversity across users: mean 0.61, median 0.58.">
+        </button>
+        <button type="button" class="gallery-open" data-gallery="/project/youtrap-result-watched.png /project/youtrap-result-recommended.png /project/youtrap-result-kl.png /project/youtrap-result-scatter.png /project/youtrap-result-likert.png" data-start="1" aria-label="Enlarge chart 2 of 5: distribution of recommended diversity">
+          <img src="/project/youtrap-result-recommended.png" width="912" height="576" loading="lazy" alt="Histogram of recommended diversity across users: mean 0.79, median 0.83.">
+        </button>
+        <button type="button" class="gallery-open" data-gallery="/project/youtrap-result-watched.png /project/youtrap-result-recommended.png /project/youtrap-result-kl.png /project/youtrap-result-scatter.png /project/youtrap-result-likert.png" data-start="2" aria-label="Enlarge chart 3 of 5: distribution of KL-divergence">
+          <img src="/project/youtrap-result-kl.png" width="912" height="576" loading="lazy" alt="Histogram of KL-divergence (FBI) across users: mean 0.453, median 0.279.">
+        </button>
+        <button type="button" class="gallery-open" data-gallery="/project/youtrap-result-watched.png /project/youtrap-result-recommended.png /project/youtrap-result-kl.png /project/youtrap-result-scatter.png /project/youtrap-result-likert.png" data-start="3" aria-label="Enlarge chart 4 of 5: watched against recommended diversity">
+          <img src="/project/youtrap-result-scatter.png" width="912" height="576" loading="lazy" alt="Scatter plot of recommended diversity against watched diversity: the two rise together.">
+        </button>
+      </div>
+      <figcaption>Distributions of diversity metrics and algorithmic divergence</figcaption>
+    </figure>
+    <figure>
+      <button type="button" class="gallery-open" data-gallery="/project/youtrap-result-watched.png /project/youtrap-result-recommended.png /project/youtrap-result-kl.png /project/youtrap-result-scatter.png /project/youtrap-result-likert.png" data-start="4" aria-label="Enlarge chart 5 of 5: Likert responses to the survey items">
+        <img src="/project/youtrap-result-likert.png" width="1740" height="955" loading="lazy" alt="Stacked bars of 7-point Likert responses from 12 participants on nine survey items. Frustration level and mental demand are rated low; user confidence, learnability and ease of use are rated high.">
+      </button>
+      <figcaption>Survey items corresponding to SUS and NASA-TLX dimensions</figcaption>
+    </figure>
+  </div>
+  <p>A separate test with one participant&rsquo;s Google Takeout history produced the largest bubbles in Arts &amp; Entertainment and Sports, which matched that person&rsquo;s known viewing pattern. The sessions were short, so bubble sizes differed little between participants, and a longer study would show divergence more clearly.</p>
+
+  <h2 class="pd-heading">What I Learned</h2>
+  <p>Building YouTrap showed me that making a filter bubble visible does not resolve it for everyone. Some pilot respondents valued seeing only their interests, and a person may deliberately stay with a topic they find worthwhile. Awareness is a first step, and what people do next depends on what they want.</p>
+  <p>So I proposed that the next step should help people act on what they see. Those who knowingly keep their habits could tune recommendations closer to their needs, and those alarmed by a narrow feed could rebalance it. That proposal became the starting point for <a href="/publications/beyond-the-feed/">Beyond the Feed</a>, a follow-up project with classmates from the course on understanding and steering how recommendations shift.</p>
+
+  <h2 class="pd-heading">Outputs</h2>
+  <ul>
+    <li><strong>System.</strong> The YouTrap Chrome extension.</li>
+    <li><strong>Poster.</strong> Presented as the final poster of the course. <a href="/youtrap.pdf" target="_blank" rel="noopener noreferrer">Poster</a></li>
+    <li><strong>Follow-up paper.</strong> The next step I proposed at the end of this project became the starting point of <a href="/publications/beyond-the-feed/">Beyond the Feed</a>, a full paper written with classmates from the course.</li>
+  </ul>
 </article>
 
 <script src="/assets/js/gallery.js?v={{ site.time | date: '%s' }}"></script>

@@ -8,11 +8,19 @@ permalink: /projects/sisyphus/
   <a class="back-link" href="/projects/">&larr; Projects</a>
 
   <h1 class="pd-title">Sisyphus: Interactive Media Installation</h1>
-  <p class="pd-meta">Interactive Installation &middot; Projection Mapping &middot; Physical Interaction &middot; May &ndash; Jul 2022</p>
+  <p class="pd-meta">An audience-responsive installation in which projected characters repeat their labor on physical sculptures, and the scene changes with where visitors stand.</p>
+  <dl class="pd-facts">
+    <dt>Role</dt>
+    <dd>Interaction Designer &nbsp;&middot;&nbsp; 3D Animator &nbsp;&middot;&nbsp; Fabricator</dd>
+    <dt>Period</dt>
+    <dd>May 2022 &ndash; Jul 2022</dd>
+    <dt>Built with</dt>
+    <dd>Unity &nbsp;&middot;&nbsp; Kinect &nbsp;&middot;&nbsp; Autodesk Maya</dd>
+  </dl>
 
   <div class="pd-gallery">
-    <button type="button" class="gallery-open" data-gallery="/project/sisyphus-1.jpg /project/sisyphus-2.jpg /project/sisyphus-3.jpg youtube:3kA-CfJXzQQ" data-start="1" aria-label="View Sisyphus photo 2 of 4">
-      <img src="/project/sisyphus-2.jpg" alt="">
+    <button type="button" class="gallery-open" data-gallery="/project/sisyphus-1.jpg /project/sisyphus-2.jpg /project/sisyphus-3.jpg youtube:3kA-CfJXzQQ" data-start="0" aria-label="View Sisyphus photo 1 of 4">
+      <img src="/project/sisyphus-1.jpg" alt="">
     </button>
     <button type="button" class="gallery-open" data-gallery="/project/sisyphus-1.jpg /project/sisyphus-2.jpg /project/sisyphus-3.jpg youtube:3kA-CfJXzQQ" data-start="2" aria-label="View Sisyphus photo 3 of 4">
       <img src="/project/sisyphus-3.jpg" alt="">
@@ -20,20 +28,79 @@ permalink: /projects/sisyphus/
   </div>
 
   <h2 class="pd-heading">Overview</h2>
-  <p>Sisyphus is an interactive media installation inspired by the Greek myth of Sisyphus, exploring the repetitive nature of modern life and people&rsquo;s ability to influence its pace. Combining physical sculptures, projection mapping, and responsive animations, the installation invites visitors to reflect on their agency within recurring routines.</p>
+  <p><strong>Motivation.</strong> Inspired by the myth of Sisyphus, we explored the repetitive nature of everyday life. We wanted to convey a hopeful message: even within recurring routines, people can influence the pace and shape of their own experiences.</p>
+  <p><strong>Experience.</strong> Sisyphus combines projection-mapped animation with three physical motifs: a mountain, a gear wheel, and a motorized wooden hamster wheel. Visitors&rsquo; horizontal positions control video selection and playback speed, allowing them to change the rhythm of the projected animation through their own movement.</p>
+  <p><strong>Outcome.</strong> We presented the installation at Chung-Ang University&rsquo;s Dot-To-Dot graduation exhibition, which attracted approximately <strong>200 visitors</strong>. The work received positive visitor feedback and drew interest from a representative of the <a href="https://www.kocca.kr/en/main.do" target="_blank" rel="noopener noreferrer">Korea Creative Content Agency (KOCCA)</a>.</p>
 
-  <h2 class="pd-heading">Installation &amp; Interaction</h2>
+  <h2 class="pd-heading">My Role</h2>
+  <p>Sisyphus was made by a 3-person team for Chung-Ang University&rsquo;s 2022 graduation exhibition, supervised by Prof. <a href="https://www.yoonji-kim.com/" target="_blank" rel="noopener noreferrer">Yoonji Kim</a>.</p>
   <ul>
-    <li><strong>Viewer-Responsive Interaction:</strong> Uses camera-based tracking and Unity to adapt characters&rsquo; movements and animation speeds based on visitors&rsquo; positions and how long they remain in the space. As visitors approach, the characters work faster.</li>
-    <li><strong>Physical&ndash;Digital Integration:</strong> Combines a sculpted mountain, rotating gears, and a motorized wheel with projected animations to represent repetitive labor and the passage of time.</li>
-    <li><strong>3D Animation &amp; Projection Mapping:</strong> Integrates Maya animations with physical structures, connecting digital narratives with tangible objects.</li>
+    <li><strong>Interaction Designer:</strong> helped develop the concept and the audience interaction that links a visitor&rsquo;s position to the projected content, and supported the Unity&ndash;Kinect integration.</li>
+    <li><strong>3D Animator:</strong> created the animated content in Autodesk Maya, covering texturing, animation, lighting and rendering, refined motion timing by editing animation curves in the Graph Editor, and aligned the projected imagery with the sculptures.</li>
+    <li><strong>Fabricator:</strong> built the birch-plywood wheel by hand and drove it with the motor of a disassembled industrial fan.</li>
   </ul>
 
-  <h2 class="pd-heading">Exhibition</h2>
-  <p>Presented at <em>Dot-To-Dot</em>, Chung-Ang University&rsquo;s graduation exhibition, reaching over 200 visitors. The installation received positive visitor feedback and attracted interest from a representative of the <a href="https://www.kocca.kr/en/main.do" target="_blank" rel="noopener noreferrer">Korea Creative Content Agency</a>.</p>
+  <h2 class="pd-heading">How the Installation Works</h2>
+  <p>Three physical sculptures carry the projection, and each stands for one side of repetition.</p>
+  <table class="pd-table pd-table--plain">
+    <thead>
+      <tr>
+        <th scope="col">Sculpture</th>
+        <th scope="col">What it stands for</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Mountain</th>
+        <td>The task that never ends, with Sisyphus climbing it</td>
+      </tr>
+      <tr>
+        <th scope="row">Gear wheel <span class="pd-table-eg">with sun and moon imagery</span></th>
+        <td>The passage of time, day after day</td>
+      </tr>
+      <tr>
+        <th scope="row">Hamster wheel <span class="pd-table-eg">motorized</span></th>
+        <td>Repeated labor</td>
+      </tr>
+    </tbody>
+  </table>
 
-  <h2 class="pd-heading">My Contributions</h2>
-  <p>As part of a three-person team, I contributed to concept development and interaction design, created 3D animations in Maya, and fabricated the motorized birch-plywood wheel.</p>
+  <h2 class="pd-heading">System Pipeline</h2>
+  <h3 class="pd-subheading">Interactive video (Kinect and Unity)</h3>
+  <ol>
+    <li><strong>Sense.</strong> A Kinect tracks each visitor&rsquo;s horizontal body position in front of the piece.</li>
+    <li><strong>Map.</strong> Unity turns that position into a choice of video clip and a playback speed.</li>
+    <li><strong>Play.</strong> The character animation was rendered beforehand in Maya, so Unity controls how the video is presented and does not render it live.</li>
+  </ol>
+  <h3 class="pd-subheading">Projection and motion</h3>
+  <ol start="4">
+    <li><strong>Projection mapping.</strong> The video is projected onto the physical sculptures, with the imagery fitted to their shapes.</li>
+    <li><strong>Wheel.</strong> The wheel turns on the repurposed fan motor at a pace set through an external speed controller, independently of the video.</li>
+  </ol>
+
+  <h2 class="pd-heading">Technical Challenges</h2>
+  <div class="pd-gallery pd-gallery--natural pd-gallery--plain" style="grid-template-columns: 1fr; margin-top: .9rem;">
+    <button type="button" class="gallery-open" data-gallery="/project/sisyphus-fab.jpg" data-start="0" aria-label="Enlarge the six photos of building the wheel">
+      <img src="/project/sisyphus-fab.jpg" width="2400" height="1471" loading="lazy" alt="Six photos of the build: a standing industrial fan; the fan with its cage and blades removed, leaving the motor on its stand; a router cutting a circle out of a birch plywood sheet; two cut plywood rings; the assembled wheel painted white, lying flat; and the finished wheel mounted upright on the fan&rsquo;s stand.">
+    </button>
+  </div>
+  <p class="pd-fig-caption">Building the wheel: the industrial fan and its motor, the circular profiles cut from birch plywood, and the painted wheel mounted on the fan&rsquo;s stand.</p>
+  <ul>
+    <li><strong>Fabricating the wheel.</strong> The wheel had to keep a clean circular form and finish while housing a reused fan mechanism. I cut the circular profiles from birch plywood, drilled and sanded them, then assembled and painted the structure, adjusting its arrangement repeatedly.</li>
+    <li><strong>Driving the wheel.</strong> I reused the fan&rsquo;s motor and support, connected the wheel to them mechanically, and adjusted the attachment and placement until it turned in position. The external controller then set a rotation speed that suited the exhibition.</li>
+    <li><strong>Aligning projection with objects.</strong> The animation had to fit the dimensions and placement of the fabricated pieces. I worked across animation and fabrication to align the rendered content with the structures as they actually stood.</li>
+    <li><strong>Linking position to video.</strong> Kinect&rsquo;s position input had to drive clip selection and playback speed for video that was already rendered. I supported the team&rsquo;s integration of the visual content with that position-dependent response.</li>
+  </ul>
+
+  <h2 class="pd-heading">What I Learned</h2>
+  <p>I learned to coordinate physical construction, animation production and interaction design so that they work together in an exhibition setting.</p>
+  <p>Sisyphus was also the third form of one question about how people experience time. Our team began with a physical time tracker that made study routines visible, turned the idea into <a href="/projects/dot/">Dot.</a>, a mobile time-management app, and then rebuilt it as an installation when the app did not suit an exhibition. Working through a physical prototype, an application and an interactive piece shaped my interest in how visual and interactive representations influence what people notice and understand, which I now pursue in human&ndash;computer interaction with a focus on sensemaking and user agency.</p>
+
+  <h2 class="pd-heading">Outputs</h2>
+  <ul>
+    <li><strong>Installation.</strong> Exhibited at Dot-To-Dot, Chung-Ang University&rsquo;s 2022 graduation exhibition.</li>
+    <li><strong>Videos.</strong> <a href="https://youtu.be/3kA-CfJXzQQ" target="_blank" rel="noopener noreferrer">Installation in operation</a> &middot; <a href="https://youtu.be/v2b0cu9avNQ" target="_blank" rel="noopener noreferrer">Projection mapping on the wheel</a> &middot; <a href="https://youtu.be/1d1Pz3qKHgk" target="_blank" rel="noopener noreferrer">Rendered animation</a></li>
+  </ul>
 </article>
 
 <script src="/assets/js/gallery.js?v={{ site.time | date: '%s' }}"></script>

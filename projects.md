@@ -4,7 +4,7 @@ title: Projects
 permalink: /projects/
 ---
 
-<section class="block" id="projects">
+<section class="block proj-list" id="projects">
   <h2 class="block-title">Projects</h2>
   <div class="pubs">
     <article class="pub">
@@ -19,7 +19,7 @@ permalink: /projects/
       <div class="pub-body">
         <p class="pub-venue">Apr &ndash; Jun 2026</p>
         <h3 class="poster-title"><a class="title-link" href="/projects/rolecast/">RoleCast: Multi-Agent Feedback for Broadcast Planning</a></h3>
-        <p class="pub-authors">Built a multi-agent system for checklist-based critique and conflict mediation across broadcast production roles, grounded in <a href="https://www.imbc.com/">MBC</a> data via dense/BM25 retrieval and evaluated with five experts.</p>
+        <p class="pub-authors">Built a multi-agent system for checklist-based critique and conflict mediation across broadcast production roles, grounded in <a href="https://www.imbc.com/">MBC</a> data via dense/BM25 retrieval and evaluated with five experts. Ranked first among 19 teams in the course project.</p>
         <a class="view-project" href="/projects/rolecast/">View Project <svg viewBox="0 0 256 256" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"></path></svg></a>
       </div>
     </article>
@@ -39,6 +39,28 @@ permalink: /projects/
         <a class="view-project" href="/projects/youtrap/">View Project <svg viewBox="0 0 256 256" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"></path></svg></a>
       </div>
     </article>
+    <article class="pub">
+      <div class="pub-thumb">
+        <button type="button" class="gallery-open" data-gallery="/project/responsivevis.jpg youtube:sEwu2yRfLWw" aria-label="View a screenshot and the demo video of ResponsiveVis">
+          <img src="/project/responsivevis-thumb.jpg" alt="">
+          <span class="gallery-count" aria-hidden="true">
+            <svg viewBox="0 0 256 256" width="12" height="12" fill="currentColor"><path d="M216,40H72A16,16,0,0,0,56,56V72H40A16,16,0,0,0,24,88V200a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16V184h16a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM184,200H40V88H184Zm32-32H200V88a16,16,0,0,0-16-16H72V56H216Z"></path></svg>2
+          </span>
+        </button>
+      </div>
+      <div class="pub-body">
+        <p class="pub-venue">Jul &ndash; Nov 2025</p>
+        <h3 class="poster-title"><a class="title-link" href="/projects/responsivevis/">ResponsiveVis: Charts That Adapt to Physical Objects in AR</a></h3>
+        <p class="pub-authors">Led a 6-person research team and built a Vision Pro app that adapts each chart&rsquo;s form to the object it is drawn on. Its conceptual framework won a Best Poster Award at IEEE PacificVis 2026.</p>
+        <a class="view-project" href="/projects/responsivevis/">View Project <svg viewBox="0 0 256 256" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"></path></svg></a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="block proj-list" id="design-creative-technology">
+  <h2 class="block-title">Design &amp; Creative Technology</h2>
+  <div class="pubs">
     <article class="pub">
       <div class="pub-thumb">
         <button type="button" class="gallery-open" data-gallery="/project/sisyphus-1.jpg /project/sisyphus-2.jpg /project/sisyphus-3.jpg youtube:3kA-CfJXzQQ" aria-label="View 3 photos and a video of Sisyphus">
@@ -67,7 +89,7 @@ permalink: /projects/
       <div class="pub-body">
         <p class="pub-venue">Mar &ndash; Jun 2022</p>
         <h3 class="poster-title"><a class="title-link" href="/projects/cherry-yanolja/">CHERRY &times; Yanolja: Designing Accessible Donation Experiences</a></h3>
-        <p class="pub-authors">Led a four-person team proposing donation experiences that connect the <a href="https://www.cherrycorp.io/en" target="_blank" rel="noopener noreferrer">CHERRY</a> platform with <a href="https://www.yanoljagroup.com/about" target="_blank" rel="noopener noreferrer">Yanolja</a>, informed by a 40-participant survey. Won first place in an industry&ndash;academia evaluation.</p>
+        <p class="pub-authors">Led a 4-person team proposing donation experiences that connect the <a href="https://www.cherrycorp.io/en" target="_blank" rel="noopener noreferrer">CHERRY</a> platform with <a href="https://www.yanoljagroup.com/about" target="_blank" rel="noopener noreferrer">Yanolja</a>, informed by a 40-participant survey. Won first place in an industry&ndash;academia evaluation.</p>
         <a class="view-project" href="/projects/cherry-yanolja/">View Project <svg viewBox="0 0 256 256" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"></path></svg></a>
       </div>
     </article>
@@ -84,6 +106,19 @@ permalink: /projects/
         <a class="view-project" href="/projects/dot/">View Project <svg viewBox="0 0 256 256" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"></path></svg></a>
       </div>
     </article>
+    {% comment %} Teddy is hidden for now: it has no image or video yet. To bring it back, delete this comment line and the matching endcomment line below, and remove "published: false" from projects/teddy.html.
+    <article class="pub">
+      <div class="pub-thumb">
+        <a class="thumb-link" href="/projects/teddy/" tabindex="-1" aria-hidden="true"><img src="/project/teddy.png" alt="" onerror="this.style.display='none'"></a>
+      </div>
+      <div class="pub-body">
+        <p class="pub-venue">Apr &ndash; Jun 2021</p>
+        <h3 class="poster-title"><a class="title-link" href="/projects/teddy/">Teddy: Live-Action and CG Short Film</a></h3>
+        <p class="pub-authors">Modeled and animated a CG teddy bear for a short film combining live-action footage and CGI, integrating the character into 17 shots in Maya and rendering them with Arnold.</p>
+        <a class="view-project" href="/projects/teddy/">View Project <svg viewBox="0 0 256 256" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"></path></svg></a>
+      </div>
+    </article>
+    {% endcomment %}
     <article class="pub">
       <div class="pub-thumb">
         <button type="button" class="gallery-open" data-gallery="/project/msc-1.jpg /project/msc-2.jpg /project/msc-3.jpg /project/msc-4.jpg" aria-label="View 4 photos of the Motion Stimulus Camera">

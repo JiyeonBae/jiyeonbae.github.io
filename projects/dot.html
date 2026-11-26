@@ -7,30 +7,65 @@ permalink: /projects/dot/
 <article class="project-detail">
   <a class="back-link" href="/projects/">&larr; Projects</a>
 
-  <h1 class="pd-title">Dot. &mdash; Time Management Application</h1>
-  <p class="pd-meta">UX Design &middot; Mobile Application Development &middot; Mar &ndash; May 2022</p>
+  <h1 class="pd-title">Dot.: Time Management Application</h1>
+  <p class="pd-meta">A mobile time-tracking prototype designed around quick timestamp capture and later activity organization.</p>
+  <dl class="pd-facts">
+    <dt>Role</dt>
+    <dd>Project Planner &nbsp;&middot;&nbsp; Interaction Designer &nbsp;&middot;&nbsp; Backend Developer</dd>
+    <dt>Period</dt>
+    <dd>Mar 2022 &ndash; May 2022</dd>
+    <dt>Built with</dt>
+    <dd>React Native</dd>
+  </dl>
 
   <div class="pd-gallery pd-gallery--stack pd-gallery--plain">
-    <button type="button" class="gallery-open" data-gallery="/project/dot-app.jpg" aria-label="View image of Dot.">
-      <img src="/project/dot-app.jpg" alt="">
+    <button type="button" class="gallery-open" data-gallery="/project/dot-app.jpg" aria-label="Enlarge the five Dot. screens">
+      <img src="/project/dot-app.jpg" width="2400" height="934" alt="Five screens of Dot.: a lock-screen control for marking a time point, the daily timeline with recorded dots, the calendar date picker, labeling an activity, and a day filled with labeled activity blocks.">
     </button>
   </div>
 
   <h2 class="pd-heading">Overview</h2>
-  <p>Dot. is a time-management application prototype designed to make daily activity tracking less cumbersome. Instead of requiring users to continuously operate timers or manually log activities, it separates quick timestamp recording from later organization, allowing users to document their routines with minimal interruption.</p>
+  <p><strong>Motivation.</strong> Building on an earlier physical time-tracking project, we wanted to make activity recording more accessible in everyday life through a mobile app. We focused on reducing repeated timer operations and manual entry by separating timestamp capture from later activity organization.</p>
+  <p><strong>Approach.</strong> We designed a two-stage workflow in which users would first mark activity start and end times as dots on a daily timeline, then connect those dots into activity blocks and add labels when convenient.</p>
+  <p><strong>Outcome.</strong> A React Native prototype that places timestamps on a daily timeline and supports calendar-based review of past days, together with an interaction plan for connecting and labeling activities.</p>
 
-  <h2 class="pd-heading">Key Features</h2>
+  <h2 class="pd-heading">My Role</h2>
+  <p>Dot. was made by a 2-person team while preparing for Chung-Ang University&rsquo;s 2022 graduation exhibition.</p>
   <ul>
-    <li><strong>One-Tap Time Logging:</strong> Designed a dot-based interaction for quickly recording activity start and end times without opening the full application.</li>
-    <li><strong>Visual Timeline:</strong> Displays recorded timestamps as dots on a daily timeline, allowing users to connect them into activity blocks.</li>
-    <li><strong>Flexible Activity Organization:</strong> Lets users add labels and review activities later, separating time capture from detailed documentation.</li>
+    <li><strong>Project Planner:</strong> planned the core idea of separating immediate timestamp capture from later activity organization.</li>
+    <li><strong>Interaction Designer:</strong> designed the layouts and the navigation flow for timestamp logging, date selection and daily review.</li>
+    <li><strong>Backend Developer:</strong> contributed to backend development of the prototype.</li>
   </ul>
 
-  <h2 class="pd-heading">Implementation</h2>
-  <p>Developed a mobile application prototype using <strong>React Native</strong>, implementing calendar-based date navigation, timestamp visualization on a daily timeline, and time-data storage.</p>
+  <h2 class="pd-heading">How Dot. Works</h2>
+  <table class="pd-table pd-table--plain">
+    <thead>
+      <tr>
+        <th scope="col">Stage</th>
+        <th scope="col">What the user does</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Capture</th>
+        <td>Marks start and end times as dots on the daily timeline</td>
+      </tr>
+      <tr>
+        <th scope="row">Organize</th>
+        <td>Connects dots into activity blocks and adds labels</td>
+      </tr>
+      <tr>
+        <th scope="row">Review</th>
+        <td>Selects a date on the calendar and moves between daily views</td>
+      </tr>
+    </tbody>
+  </table>
 
-  <h2 class="pd-heading">My Contributions</h2>
-  <p>As part of a two-person team, I contributed to concept development and UX planning through collaborative discussions, focusing primarily on application logic and data handling.</p>
+  <h2 class="pd-heading">Design Challenge</h2>
+  <p><strong>Keeping capture simple while preserving context.</strong> A timestamp alone says little about an activity, and asking for every detail at once adds work at the moment of recording. I split the interaction into two stages and designed the logging, date-selection and review screens around them, with a navigation flow that keeps recorded time points understandable from one daily view to the next.</p>
+
+  <h2 class="pd-heading">What I Learned</h2>
+  <p>I gained practical experience in mobile interface development with React Native, turning an interaction concept into a working prototype. I also began to look at interface design from an HCI perspective: how interaction flow and the presentation of information can reduce the effort of recording while still supporting later review and reflection on how time was used.</p>
 </article>
 
 <script src="/assets/js/gallery.js?v={{ site.time | date: '%s' }}"></script>

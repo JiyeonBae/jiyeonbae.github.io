@@ -16,7 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/custom.css?v={{ site.time | date: '%s' }}">
 </head>
-<body>
+<body{% unless page.url == "/" %} class="no-sidebar"{% endunless %}>
   <header class="nav">
     <div class="nav-inner">
       <svg class="cloud cloud-1" viewBox="0 0 60 26" width="34" height="15" aria-hidden="true">
@@ -49,6 +49,7 @@
           </g>
         </svg>
       </button>
+      {% unless page.url == "/" %}<a class="nav-name" href="/">Jiyeon Bae</a>{% endunless %}
       <nav class="nav-links">
         <a href="/"{% if page.url == "/" %} class="is-active"{% endif %}>Home</a>
         <a href="/publications/"{% if page.url contains "publications" %} class="is-active"{% endif %}>Publications</a>
@@ -60,6 +61,8 @@
 
   <main class="container">
     <div class="layout">
+      {% comment %} The profile sidebar (photo, name, contact icons) shows on Home only; other pages are content only, with the name in the nav bar. {% endcomment %}
+      {% if page.url == "/" %}
       <aside class="sidebar">
         <div class="sidebar-inner">
           <div class="hero-photo">
@@ -88,6 +91,7 @@
           </div>
         </div>
       </aside>
+      {% endif %}
 
       <div class="main">
         {{ content }}

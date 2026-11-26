@@ -8,38 +8,282 @@ permalink: /projects/rolecast/
   <a class="back-link" href="/projects/">&larr; Projects</a>
 
   <h1 class="pd-title">RoleCast: Role-Aware Multi-Agent Feedback for Broadcast Planning</h1>
-  <p class="pd-meta">Human&ndash;AI Interaction &middot; Multi-Agent Systems &middot; Apr &ndash; Jun 2026</p>
+  <p class="pd-meta">Four role agents, grounded in real broadcast meeting data, hold a virtual planning meeting on a program proposal and return the expected minutes.</p>
+  <dl class="pd-facts">
+    <dt>Role</dt>
+    <dd>Developer &nbsp;&middot;&nbsp; User Researcher</dd>
+    <dt>Period</dt>
+    <dd>Apr 2026 &ndash; Jun 2026</dd>
+    <dt>Built with</dt>
+    <dd>Python &nbsp;&middot;&nbsp; FastAPI &nbsp;&middot;&nbsp; OpenAI API &nbsp;&middot;&nbsp; Qdrant &nbsp;&middot;&nbsp; React</dd>
+  </dl>
 
+  {% comment %} TODO from the draft: screenshot of the meeting view or the revision guide tab. The two existing screenshots are kept here for now. {% endcomment %}
   <div class="pd-gallery">
     <button type="button" class="gallery-open" data-gallery="/project/rolecast-2.jpg /project/rolecast-3.jpg" data-start="0" aria-label="View RoleCast screenshot 1 of 2">
-      <img src="/project/rolecast-2.jpg" alt="">
+      <img src="/project/rolecast-2.jpg" alt="RoleCast interface">
     </button>
     <button type="button" class="gallery-open" data-gallery="/project/rolecast-2.jpg /project/rolecast-3.jpg" data-start="1" aria-label="View RoleCast screenshot 2 of 2">
-      <img src="/project/rolecast-3.jpg" alt="">
+      <img src="/project/rolecast-3.jpg" alt="RoleCast interface">
     </button>
   </div>
 
   <h2 class="pd-heading">Overview</h2>
-  <p>RoleCast is a multi-agent system designed to provide early-stage feedback on broadcast production proposals. Grounded in real-world production data, it brings together AI agents representing different professional roles to offer specialized critiques, mediate conflicting perspectives, and generate actionable feedback before actual production meetings.</p>
+  <p><strong>Motivation.</strong> Broadcast planning requires feedback from multiple professional roles, but coordinating their meetings is costly. Practitioners need a way to identify weaknesses and competing priorities in a proposal before the actual meeting.</p>
+  <p><strong>Approach.</strong> RoleCast simulates planning meetings with four agents representing the <strong>PD</strong>, <strong>writer</strong>, <strong>editor</strong>, and <strong>AI/CG</strong> roles. These agents are grounded in real planning data from <a href="https://www.imbc.com/" target="_blank" rel="noopener noreferrer">MBC</a>. The system checks references, mediates disagreements across rounds, and produces structured meeting minutes and a prioritized revision guide.</p>
+  <p><strong>Result.</strong> In an exploratory evaluation of five proposals, RoleCast scored higher on automated measures of role coverage and grounding. However, five broadcast professionals rated a single LLM with the same knowledge base higher on realism and overall usefulness, revealing a gap between structural metrics and practitioners&rsquo; assessments.</p>
 
-  <h2 class="pd-heading">Key Features</h2>
+  <h2 class="pd-heading">My Role</h2>
+  <p>RoleCast was built by a 4-person team.</p>
   <ul>
-    <li><strong>Role-Aware Feedback:</strong> Four specialized agents representing producers, writers, editors, and AI/CG specialists evaluate proposals from distinct professional perspectives.</li>
-    <li><strong>Grounded Multi-Agent Discussion:</strong> Agents use role-specific checklists derived from real production meetings to support evidence-based critiques and iterative conflict mediation.</li>
-    <li><strong>Interactive Meeting Minutes:</strong> Generates structured summaries of key issues, decisions, unresolved conflicts, and revision suggestions, with support for follow-up questions.</li>
+    <li><strong>Developer:</strong> revised the prompts of every agent and fixed two failure modes of the meeting loop, roles that never disagreed and meetings that did not converge, then verified each agent against execution traces. Implemented the comparison conditions (three baselines, two ablations) so that all six could be generated for the same proposals. Built the React front end that shows the meeting live as it streams in.</li>
+    <li><strong>User Researcher:</strong> designed and conducted the practitioner study: a usability test (SUS), a blinded and counterbalanced comparison of three conditions on a 19-question Likert instrument across 8 areas, and interviews with five broadcast professionals.</li>
   </ul>
 
-  <h2 class="pd-heading">Evaluation &amp; Findings</h2>
-  <p>We evaluated RoleCast against three baselines and two ablated variants across five broadcast proposals, followed by a user study with five industry professionals.</p>
-  <ul>
-    <li><strong>Automated Evaluation:</strong> RoleCast outperformed baselines on several metrics, including role specificity, actionability, and conflict resolution.</li>
-    <li><strong>Expert Evaluation:</strong> Industry professionals rated a knowledge-grounded single-LLM baseline higher on most dimensions, although RoleCast showed advantages in decision-related feedback and grounding.</li>
-    <li><strong>Key Insight:</strong> Stronger automated evaluation results did not necessarily translate into greater perceived usefulness, highlighting the importance of aligning AI-generated feedback with professional workflows and expectations.</li>
-  </ul>
-  <p>These findings suggest opportunities to design multi-agent systems that balance diverse perspectives with practical decision-making needs.</p>
+  <h2 class="pd-heading">How the Meeting Works</h2>
+  <p><strong>Design principle:</strong> critique, verify, mediate, synthesize, with each gate enforced in code. LLMs supply the content; deterministic code decides what counts as valid and when the meeting ends.</p>
+  <ol>
+    <li><strong>Critique.</strong> Four role agents speak in parallel, each given the proposal and the checklists retrieved for its role. Within a round no agent sees the others&rsquo; statements, so rebuttals happen in the next round.</li>
+    <li><strong>Verify.</strong> A gate checks every critique in code. It must point to a real paragraph of the proposal and a real checklist of that role, or it is rejected.</li>
+    <li><strong>Mediate.</strong> A critic agent detects conflicts between roles. Their lifecycle is a state machine enforced in code: a conflict cannot be resolved in the round it was raised, and one that recurs five times is sealed as unresolved.</li>
+    <li><strong>Terminate.</strong> Deterministic rules decide whether to run another round or finalize: no open conflicts, a cap on role calls, a token budget.</li>
+    <li><strong>Synthesize.</strong> A resolver settles sealed conflicts by a priority ladder, a synthesizer builds a prioritized revision guide, a validator strips references that do not exist, and a writer produces the minutes.</li>
+  </ol>
+  <p>A decision ledger, an append-only log of decisions, action items and open issues, carries each meeting&rsquo;s outcome into the next one. The orchestration is plain asyncio on FastAPI with no agent framework, backed by SQLite, and streams events to a React front end.</p>
 
-  <h2 class="pd-heading">My Contributions</h2>
-  <p>As part of a four-person team, I contributed to the system&rsquo;s development and conducted user study sessions with broadcast industry professionals alongside my teammates.</p>
+  <h2 class="pd-heading">Knowledge Base</h2>
+  <p>RoleCast was built on a dataset from MBC, a major Korean broadcaster: transcripts of 19 planning meetings for one of its programs and 26 program proposals, shared with the consent of every meeting participant. The practitioner study was conducted with MBC as well.</p>
+  <ul>
+    <li><strong>57 role checklists</strong> drawn from real broadcast practice, for the PD, writer, editor and AI/CG roles.</li>
+    <li><strong>573 meeting-language situations.</strong> Abstract checklist questions do not match how people talk in meetings, so each checklist was expanded into short situations in meeting language. One facet describes what is missing from a plan, so retrieval can surface absences and not only what the plan says.</li>
+    <li><strong>Hybrid retrieval.</strong> Dense embeddings and a Korean bigram sparse vector in Qdrant, fused by reciprocal rank and filtered by role and meeting stage. The top 8 checklists go to the agent as evidence.</li>
+  </ul>
+
+  <h2 class="pd-heading">Evaluation</h2>
+  <p>RoleCast was compared with three baselines and two ablations on the same five proposals.</p>
+  <ul>
+    <li><strong>Baselines:</strong> a single LLM playing all four roles, the same with the role checklists added (Single LLM + KB), and four agents with generic personas.</li>
+    <li><strong>Ablations:</strong> remove RoleCast&rsquo;s mediation (w/o Critic) or its prioritized synthesis (w/o Synthesizer).</li>
+    <li><strong>Evaluation layers:</strong> deterministic metrics, an LLM judge from a different provider, and a study with five broadcast professionals.</li>
+  </ul>
+
+  <h3 class="pd-subheading">Automatic measures</h3>
+  <div class="pd-table-scroll">
+    <table class="pd-table pd-table--data pd-table--wide">
+      <thead>
+        <tr>
+          <th scope="col">Metric <span class="pd-table-note">(mean over 5 proposals)</span></th>
+          <th scope="col">Single LLM</th>
+          <th scope="col">Single LLM + KB</th>
+          <th scope="col">Generic agents</th>
+          <th scope="col" class="is-key">RoleCast</th>
+          <th scope="col" class="is-sep">w/o Critic</th>
+          <th scope="col">w/o Synthesizer</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Role coverage</th>
+          <td>0</td>
+          <td>0</td>
+          <td>0.47</td>
+          <td class="is-key is-best">0.97</td>
+          <td class="is-sep">0.97</td>
+          <td>1.00</td>
+        </tr>
+        <tr>
+          <th scope="row">Owner-assigned action items</th>
+          <td>0</td>
+          <td>0</td>
+          <td>1.4</td>
+          <td class="is-key is-best">8.4</td>
+          <td class="is-sep">7.2</td>
+          <td>5.1</td>
+        </tr>
+        <tr>
+          <th scope="row">Grounded items</th>
+          <td>0</td>
+          <td>0</td>
+          <td>0.88</td>
+          <td class="is-key is-best">1.00</td>
+          <td class="is-sep">1.00</td>
+          <td>1.00</td>
+        </tr>
+        <tr>
+          <th scope="row">Conflict resolution</th>
+          <td>n/a</td>
+          <td>n/a</td>
+          <td>0.50</td>
+          <td class="is-key is-best">0.58</td>
+          <td class="is-sep">0.25</td>
+          <td>0.41</td>
+        </tr>
+        <tr>
+          <th scope="row">Summary faithfulness</th>
+          <td>0.74</td>
+          <td class="is-best">0.78</td>
+          <td>0.50</td>
+          <td class="is-key">0.68</td>
+          <td class="is-sep">0.70</td>
+          <td>0.71</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="pd-table-caption">Bold marks the best of the four main conditions. The two columns on the right are ablations of RoleCast.</p>
+  <p><strong>Automatic measures favored RoleCast.</strong> Beyond the table:</p>
+  <ul>
+    <li><strong>LLM judge:</strong> rated it above the single LLM + KB baseline on specificity, actionability and role specialization (4.2, 4.0 and 4.7 out of 5).</li>
+    <li><strong>Code-level checks:</strong> in the logged runs, rejected 24 of 1,330 critiques (1.8%) for citing a paragraph or checklist that did not exist.</li>
+  </ul>
+
+  <h3 class="pd-subheading">Practitioner study</h3>
+  {% comment %}
+    Practitioner ratings chart. Values are means over the five survey exports (userstudy_day1/day2), on the 1-5 scale.
+    The 19 questions are grouped into 8 areas: Realism 1-2, Coverage 3-4, Role fidelity 5-9, Broadcast relevance 10-11,
+    Conflict handling 12-14, Decisions 15-16, Grounding 17-18, Overall utility 19.
+    Each mark's position is (mean - 1) / 4 as a percentage of the track. Rows are ordered by (Single LLM + KB) minus RoleCast.
+  {% endcomment %}
+  <figure class="pd-chart" aria-labelledby="rc-ratings-title">
+    <figcaption>
+      <p class="pd-chart-title" id="rc-ratings-title">Practitioner ratings by area</p>
+      <p class="pd-chart-sub">Mean rating from five broadcast professionals, from 1 (strongly disagree) to 5 (strongly agree). The 19 questions are grouped into 8 areas, ordered by how far the single-LLM baseline leads RoleCast.</p>
+    </figcaption>
+    <ul class="pd-chart-legend">
+      <li><span class="pd-mk pd-mk--1" aria-hidden="true"></span>RoleCast</li>
+      <li><span class="pd-mk pd-mk--2" aria-hidden="true"></span>Single LLM + KB</li>
+      <li><span class="pd-mk pd-mk--3" aria-hidden="true"></span>w/o Synthesizer</li>
+    </ul>
+    <div class="pd-dotplot">
+      <div class="pd-dotplot-row" role="img" tabindex="0" style="--from: 35%; --to: 57.5%" aria-label="Coverage: RoleCast 2.40, Single LLM + KB 3.30, w/o Synthesizer 2.90">
+        <span class="pd-dotplot-label">Coverage</span>
+        <span class="pd-dotplot-track">
+          <span class="pd-dotplot-range"></span>
+          <span class="pd-mk pd-mk--3" style="--x: 47.5%"></span>
+          <span class="pd-mk pd-mk--2" style="--x: 57.5%"></span>
+          <span class="pd-mk pd-mk--1" style="--x: 35%"></span>
+          <span class="pd-dotplot-tip" aria-hidden="true"><span class="pd-dotplot-tip-title">Coverage</span><span><span class="pd-mk pd-mk--1"></span><b>2.40</b> RoleCast</span><span><span class="pd-mk pd-mk--2"></span><b>3.30</b> Single LLM + KB</span><span><span class="pd-mk pd-mk--3"></span><b>2.90</b> w/o Synthesizer</span></span>
+        </span>
+      </div>
+      <div class="pd-dotplot-row" role="img" tabindex="0" style="--from: 50%; --to: 70%" aria-label="Realism: RoleCast 3.00, Single LLM + KB 3.80, w/o Synthesizer 3.20">
+        <span class="pd-dotplot-label">Realism</span>
+        <span class="pd-dotplot-track">
+          <span class="pd-dotplot-range"></span>
+          <span class="pd-mk pd-mk--3" style="--x: 55%"></span>
+          <span class="pd-mk pd-mk--2" style="--x: 70%"></span>
+          <span class="pd-mk pd-mk--1" style="--x: 50%"></span>
+          <span class="pd-dotplot-tip" aria-hidden="true"><span class="pd-dotplot-tip-title">Realism</span><span><span class="pd-mk pd-mk--1"></span><b>3.00</b> RoleCast</span><span><span class="pd-mk pd-mk--2"></span><b>3.80</b> Single LLM + KB</span><span><span class="pd-mk pd-mk--3"></span><b>3.20</b> w/o Synthesizer</span></span>
+        </span>
+      </div>
+      <div class="pd-dotplot-row" role="img" tabindex="0" style="--from: 50%; --to: 70%" aria-label="Overall utility: RoleCast 3.00, Single LLM + KB 3.80, w/o Synthesizer 3.20">
+        <span class="pd-dotplot-label">Overall utility</span>
+        <span class="pd-dotplot-track">
+          <span class="pd-dotplot-range"></span>
+          <span class="pd-mk pd-mk--3" style="--x: 55%"></span>
+          <span class="pd-mk pd-mk--2" style="--x: 70%"></span>
+          <span class="pd-mk pd-mk--1" style="--x: 50%"></span>
+          <span class="pd-dotplot-tip" aria-hidden="true"><span class="pd-dotplot-tip-title">Overall utility</span><span><span class="pd-mk pd-mk--1"></span><b>3.00</b> RoleCast</span><span><span class="pd-mk pd-mk--2"></span><b>3.80</b> Single LLM + KB</span><span><span class="pd-mk pd-mk--3"></span><b>3.20</b> w/o Synthesizer</span></span>
+        </span>
+      </div>
+      <div class="pd-dotplot-row" role="img" tabindex="0" style="--from: 57.5%; --to: 75%" aria-label="Broadcast relevance: RoleCast 3.30, Single LLM + KB 4.00, w/o Synthesizer 3.50">
+        <span class="pd-dotplot-label">Broadcast relevance</span>
+        <span class="pd-dotplot-track">
+          <span class="pd-dotplot-range"></span>
+          <span class="pd-mk pd-mk--3" style="--x: 62.5%"></span>
+          <span class="pd-mk pd-mk--2" style="--x: 75%"></span>
+          <span class="pd-mk pd-mk--1" style="--x: 57.5%"></span>
+          <span class="pd-dotplot-tip" aria-hidden="true"><span class="pd-dotplot-tip-title">Broadcast relevance</span><span><span class="pd-mk pd-mk--1"></span><b>3.30</b> RoleCast</span><span><span class="pd-mk pd-mk--2"></span><b>4.00</b> Single LLM + KB</span><span><span class="pd-mk pd-mk--3"></span><b>3.50</b> w/o Synthesizer</span></span>
+        </span>
+      </div>
+      <div class="pd-dotplot-row" role="img" tabindex="0" style="--from: 52%; --to: 67%" aria-label="Role fidelity: RoleCast 3.08, Single LLM + KB 3.68, w/o Synthesizer 3.48">
+        <span class="pd-dotplot-label">Role fidelity</span>
+        <span class="pd-dotplot-track">
+          <span class="pd-dotplot-range"></span>
+          <span class="pd-mk pd-mk--3" style="--x: 62%"></span>
+          <span class="pd-mk pd-mk--2" style="--x: 67%"></span>
+          <span class="pd-mk pd-mk--1" style="--x: 52%"></span>
+          <span class="pd-dotplot-tip" aria-hidden="true"><span class="pd-dotplot-tip-title">Role fidelity</span><span><span class="pd-mk pd-mk--1"></span><b>3.08</b> RoleCast</span><span><span class="pd-mk pd-mk--2"></span><b>3.68</b> Single LLM + KB</span><span><span class="pd-mk pd-mk--3"></span><b>3.48</b> w/o Synthesizer</span></span>
+        </span>
+      </div>
+      <div class="pd-dotplot-row" role="img" tabindex="0" style="--from: 46.67%; --to: 53.33%" aria-label="Conflict handling: RoleCast 2.87, Single LLM + KB 3.07, w/o Synthesizer 3.13">
+        <span class="pd-dotplot-label">Conflict handling</span>
+        <span class="pd-dotplot-track">
+          <span class="pd-dotplot-range"></span>
+          <span class="pd-mk pd-mk--3" style="--x: 53.33%"></span>
+          <span class="pd-mk pd-mk--2" style="--x: 51.67%"></span>
+          <span class="pd-mk pd-mk--1" style="--x: 46.67%"></span>
+          <span class="pd-dotplot-tip" aria-hidden="true"><span class="pd-dotplot-tip-title">Conflict handling</span><span><span class="pd-mk pd-mk--1"></span><b>2.87</b> RoleCast</span><span><span class="pd-mk pd-mk--2"></span><b>3.07</b> Single LLM + KB</span><span><span class="pd-mk pd-mk--3"></span><b>3.13</b> w/o Synthesizer</span></span>
+        </span>
+      </div>
+      <div class="pd-dotplot-row" role="img" tabindex="0" style="--from: 70%; --to: 75%" aria-label="Grounding: RoleCast 3.90, Single LLM + KB 3.80, w/o Synthesizer 4.00">
+        <span class="pd-dotplot-label">Grounding</span>
+        <span class="pd-dotplot-track">
+          <span class="pd-dotplot-range"></span>
+          <span class="pd-mk pd-mk--3" style="--x: 75%"></span>
+          <span class="pd-mk pd-mk--2" style="--x: 70%"></span>
+          <span class="pd-mk pd-mk--1" style="--x: 72.5%"></span>
+          <span class="pd-dotplot-tip" aria-hidden="true"><span class="pd-dotplot-tip-title">Grounding</span><span><span class="pd-mk pd-mk--1"></span><b>3.90</b> RoleCast</span><span><span class="pd-mk pd-mk--2"></span><b>3.80</b> Single LLM + KB</span><span><span class="pd-mk pd-mk--3"></span><b>4.00</b> w/o Synthesizer</span></span>
+        </span>
+      </div>
+      <div class="pd-dotplot-row" role="img" tabindex="0" style="--from: 47.5%; --to: 57.5%" aria-label="Decisions: RoleCast 3.10, Single LLM + KB 2.90, w/o Synthesizer 3.30">
+        <span class="pd-dotplot-label">Decisions</span>
+        <span class="pd-dotplot-track">
+          <span class="pd-dotplot-range"></span>
+          <span class="pd-mk pd-mk--3" style="--x: 57.5%"></span>
+          <span class="pd-mk pd-mk--2" style="--x: 47.5%"></span>
+          <span class="pd-mk pd-mk--1" style="--x: 52.5%"></span>
+          <span class="pd-dotplot-tip" aria-hidden="true"><span class="pd-dotplot-tip-title">Decisions</span><span><span class="pd-mk pd-mk--1"></span><b>3.10</b> RoleCast</span><span><span class="pd-mk pd-mk--2"></span><b>2.90</b> Single LLM + KB</span><span><span class="pd-mk pd-mk--3"></span><b>3.30</b> w/o Synthesizer</span></span>
+        </span>
+      </div>
+      <div class="pd-dotplot-axis" aria-hidden="true">
+        <span></span>
+        <span class="pd-dotplot-ticks"><span style="--x: 0%">1</span><span style="--x: 25%">2</span><span style="--x: 50%">3</span><span style="--x: 75%">4</span><span style="--x: 100%">5</span></span>
+      </div>
+    </div>
+    <details class="pd-chart-data">
+      <summary>View as table</summary>
+      <div class="pd-table-scroll">
+        <table class="pd-table pd-table--data">
+          <thead>
+            <tr>
+              <th scope="col">Area <span class="pd-table-note">(mean of 5 raters, 1&ndash;5)</span></th>
+              <th scope="col">Single LLM + KB</th>
+              <th scope="col" class="is-key">RoleCast</th>
+              <th scope="col">w/o Synthesizer</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Coverage</th><td>3.30</td><td class="is-key">2.40</td><td>2.90</td></tr>
+            <tr><th scope="row">Realism</th><td>3.80</td><td class="is-key">3.00</td><td>3.20</td></tr>
+            <tr><th scope="row">Overall utility</th><td>3.80</td><td class="is-key">3.00</td><td>3.20</td></tr>
+            <tr><th scope="row">Broadcast relevance</th><td>4.00</td><td class="is-key">3.30</td><td>3.50</td></tr>
+            <tr><th scope="row">Role fidelity</th><td>3.68</td><td class="is-key">3.08</td><td>3.48</td></tr>
+            <tr><th scope="row">Conflict handling</th><td>3.07</td><td class="is-key">2.87</td><td>3.13</td></tr>
+            <tr><th scope="row">Grounding</th><td>3.80</td><td class="is-key">3.90</td><td>4.00</td></tr>
+            <tr><th scope="row">Decisions</th><td>2.90</td><td class="is-key">3.10</td><td>3.30</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </figure>
+  <p><strong>Practitioners did not agree.</strong> Two PDs and three writers with 2 to 14 years of experience rated the outputs.</p>
+  <ul>
+    <li><strong>Ratings:</strong> Single LLM + KB was rated higher on realism, coverage, role fidelity, broadcast relevance and overall utility. RoleCast led only on decisions and grounding, by small margins.</li>
+    <li><strong>Usability:</strong> RoleCast&rsquo;s interface scored 52.3 out of 100 on SUS, below the usual benchmark of 68.</li>
+    <li><strong>Comments:</strong> useful for checking weak points before a real meeting, but thin on budget and schedule; the AI/CG agent spoke too early for the structuring stage.</li>
+  </ul>
+  <p>With five proposals and five participants the results are exploratory. The gap between the two kinds of evidence is the project&rsquo;s most useful finding.</p>
+
+  <h2 class="pd-heading">What I Learned</h2>
+  <p>I built the comparison conditions and ran the study, so I saw both sides of that gap. The metrics I could compute rewarded what the system was built to enforce: anchors, owners, resolved conflicts. The practitioners were judging something else: whether the meeting sounded like one they would sit in, and whether it raised what they would raise. Structure and grounding made the output checkable, but not more useful to them.</p>
+  <p>Their comments were also about timing: one agent spoke at a stage where it had little to add. That left me asking when an assisting agent should speak at all, and convinced me to evaluate with the people a system is for before trusting numbers the system itself can produce.</p>
+
+  <h2 class="pd-heading">Outputs</h2>
+  <ul>
+    <li><strong>System.</strong> RoleCast, a web app with a FastAPI back end and a React front end.</li>
+    <li><strong>Evaluation.</strong> Six conditions on five proposals, with deterministic metrics, a cross-provider LLM judge and a practitioner study (N = 5).</li>
+    <li><strong>Presentation.</strong> Final project presentation and demo in the Large Language Models and Conversational AI course (open-ended project), <strong>ranked first among 19 teams</strong>.</li>
+  </ul>
 </article>
 
 <script src="/assets/js/gallery.js?v={{ site.time | date: '%s' }}"></script>
