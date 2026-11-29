@@ -130,8 +130,9 @@ permalink: /projects/
       </div>
       <div class="pub-body">
         <p class="pub-venue">Oct &ndash; Dec 2019</p>
-        <h3 class="poster-title">Motion Stimulus Camera</h3>
+        <h3 class="poster-title"><a class="title-link" href="/projects/motion-stimulus-camera/">Motion Stimulus Camera</a></h3>
         <p class="pub-authors">Built a Raspberry Pi camera with physical controls, an LCD, and a film-grain effect in a custom 3D-printed enclosure. Ranked first in course project evaluations.</p>
+        <a class="view-project" href="/projects/motion-stimulus-camera/">View Project <svg viewBox="0 0 256 256" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"></path></svg></a>
       </div>
     </article>
     <article class="pub">
