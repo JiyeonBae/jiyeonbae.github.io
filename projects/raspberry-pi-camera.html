@@ -1,0 +1,101 @@
+---
+layout: default
+title: "Handheld Raspberry Pi Camera | Jiyeon Bae"
+permalink: /projects/raspberry-pi-camera/
+---
+
+<article class="project-detail">
+  <a class="back-link" href="/projects/">&larr; Projects</a>
+
+  <h1 class="pd-title">Handheld Raspberry Pi Camera</h1>
+  <p class="pd-meta">A nostalgic camera with physical buttons, a film-grain look and a 3D-printed enclosure, designed, coded and fabricated from a bare board.</p>
+  <dl class="pd-facts">
+    <dt>Role</dt>
+    <dd>Embedded Developer &nbsp;&middot;&nbsp; Enclosure Designer &nbsp;&middot;&nbsp; Fabricator (individual project)</dd>
+    <dt>Period</dt>
+    <dd>Oct 2019 &ndash; Dec 2019</dd>
+    <dt>Built with</dt>
+    <dd>Raspberry Pi &nbsp;&middot;&nbsp; Python (picamera, GPIO) &nbsp;&middot;&nbsp; Autodesk Maya &nbsp;&middot;&nbsp; SLA 3D printing</dd>
+  </dl>
+
+  <!-- columns sized by each photo's width/height ratio so all four share one height -->
+  <div class="pd-gallery pd-gallery--natural pd-gallery--strip" style="--cols: 1.092fr .885fr 1.140fr 1.144fr;">
+    <button type="button" class="gallery-open" data-gallery="/project/msc-1.jpg /project/msc-2.jpg /project/msc-3.jpg /project/msc-4.jpg" data-start="0" aria-label="View photo 1 of 4: the bare Raspberry Pi board">
+      <img src="/project/msc-1.jpg" width="1600" height="1465" alt="The bare Raspberry Pi board the project started from">
+    </button>
+    <button type="button" class="gallery-open" data-gallery="/project/msc-1.jpg /project/msc-2.jpg /project/msc-3.jpg /project/msc-4.jpg" data-start="1" aria-label="View photo 2 of 4: the enclosure modeled in Maya">
+      <img src="/project/msc-2.jpg" width="1416" height="1600" alt="The enclosure modeled in Autodesk Maya, in perspective and side views">
+    </button>
+    <button type="button" class="gallery-open" data-gallery="/project/msc-1.jpg /project/msc-2.jpg /project/msc-3.jpg /project/msc-4.jpg" data-start="2" aria-label="View photo 3 of 4: the finished camera from the front">
+      <img src="/project/msc-3.jpg" width="1600" height="1403" alt="The finished camera from the front, with a honeycomb vent pattern and the camera module on top">
+    </button>
+    <button type="button" class="gallery-open" data-gallery="/project/msc-1.jpg /project/msc-2.jpg /project/msc-3.jpg /project/msc-4.jpg" data-start="3" aria-label="View photo 4 of 4: the finished camera from the back">
+      <img src="/project/msc-4.jpg" width="1600" height="1399" alt="The finished camera from the back, with its screen, two push buttons and crystal accents">
+    </button>
+  </div>
+
+  <h2 class="pd-heading">Overview</h2>
+  <p><strong>Motivation.</strong> In the course Interdisciplinary Project I, each student received a bare Raspberry Pi and an open brief: build a camera of your own. Nothing was provided beyond the board, so the hardware design and the code were entirely each student&rsquo;s work.</p>
+  <p><strong>Approach.</strong> I built the camera as a complete device. A Python program on the Raspberry Pi controls the camera module, reads two physical buttons and saves each shot with a film-grain effect. For the body, I modeled an enclosure in Autodesk Maya and produced it by SLA resin printing. Its honeycomb vent does two jobs at once: it cools the board and gives the camera its look.</p>
+  <p><strong>Outcome.</strong> A working handheld camera that ranked first among 47 students in both the student vote and the professor&rsquo;s evaluation, and is now displayed in the department as a reference example.</p>
+
+  <h2 class="pd-heading">My Role</h2>
+  <p>This was an individual project. I designed, coded and fabricated every part of the camera myself.</p>
+
+  <h2 class="pd-heading">How the Camera Works</h2>
+  <table class="pd-table pd-table--plain">
+    <thead>
+      <tr>
+        <th scope="col">Part</th>
+        <th scope="col">Design</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Shutter button <span class="pd-table-eg">bottom</span></th>
+        <td>A GPIO push button that triggers capture through the <code>picamera</code> library</td>
+      </tr>
+      <tr>
+        <th scope="row">Home button <span class="pd-table-eg">top</span></th>
+        <td>A second GPIO push button that returns to the home screen</td>
+      </tr>
+      <tr>
+        <th scope="row">Capture settings</th>
+        <td>A film-grain image effect applied at capture time, automatic white balance (<code>awb_mode = 'auto'</code>) and an anti-shake exposure mode (<code>exposure_mode = 'antishake'</code>)</td>
+      </tr>
+      <tr>
+        <th scope="row">Storage</th>
+        <td>Images are written automatically to the <code>Pictures</code> directory and can be browsed on the device when a mouse is connected</td>
+      </tr>
+      <tr>
+        <th scope="row">Enclosure</th>
+        <td>Modeled in Autodesk Maya, printed in SLA resin, post-processed and finished with spray paint</td>
+      </tr>
+      <tr>
+        <th scope="row">Honeycomb vent</th>
+        <td>A hexagonal pattern across the body that releases the board&rsquo;s heat and serves as the camera&rsquo;s main visual motif</td>
+      </tr>
+      <tr>
+        <th scope="row">Finish</th>
+        <td>Swarovski crystals and silver line tape as accents</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="pd-heading">Design Challenges</h2>
+  <ul>
+    <li><strong>Heat in a closed body, without spoiling the design.</strong> A Raspberry Pi builds up heat inside an enclosure, and plain vent holes would have worked against the look of the product. I turned the vent into the design itself: a hexagonal honeycomb pattern provides passive cooling and is also the camera&rsquo;s most recognizable feature.</li>
+    <li><strong>Blur in handheld shots.</strong> A small handheld camera moves when its button is pressed. I set the exposure mode to anti-shake to reduce motion blur.</li>
+  </ul>
+
+  <h2 class="pd-heading">Results</h2>
+  <ul>
+    <li><strong>Ranked first among 47 students</strong> in both the student vote and the professor&rsquo;s evaluation.</li>
+    <li><strong>Donated to the department and placed on display.</strong> The professor asked to use the camera as a reference example for later classes, so I donated everything I had made, and it was placed in the department&rsquo;s exhibition space.</li>
+  </ul>
+
+  <h2 class="pd-heading">What I Learned</h2>
+  <p>Starting from a bare board, I learned to take a device through every layer: electronics and GPIO input, camera control in code, 3D modeling, printing and finishing. Decisions in one layer constrained the others, as when the board&rsquo;s heat shaped the enclosure. It was my first experience of building a physical, interactive object end to end.</p>
+</article>
+
+<script src="/assets/js/gallery.js?v={{ site.time | date: '%s' }}"></script>
