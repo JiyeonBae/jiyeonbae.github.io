@@ -872,6 +872,9 @@ a:hover { color: var(--accent-dk); text-decoration: underline; }
 .inst-logo--harvard { height: 1.05em; vertical-align: -.15em; }
 a:has(> .inst-logo) { white-space: nowrap; } /* keep the logo on the same line as the name */
 
+/* a bit of air when "View Details" follows the PDF/arXiv buttons */
+.pub-links + .view-project { margin-top: .45rem; }
+
 
 /* Home: "All Projects" link under the Selected Projects list */
 .proj-all { margin-top: 1.4rem; font-size: .9rem; font-weight: 600; color: var(--ink-700); } /* darker and bolder than the per-card "View Project" links */

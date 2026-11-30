@@ -123,6 +123,9 @@ title: Jiyeon Bae
           <p class="pub-authors">Nahyuk Lee, Hannah Noh, <strong>Jiyeon Bae</strong>, Kyunghun Nam, Sanghyun Seo, and Kyunghyun Yoon</p>
           <p class="pub-cite">Korea Multimedia Society Summer Conference (KMMS), 2020</p>
           <div class="pub-tags"><span class="pub-tag t-cv">Computer Vision</span></div>
+          <div class="pub-links">
+            <a href="/kmms-2020.pdf" target="_blank" rel="noopener noreferrer">PDF</a>
+          </div>
           <a class="view-project" href="/publications/kmms-2020/">View Details <svg viewBox="0 0 256 256" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"></path></svg></a>
         </div>
       </article>
