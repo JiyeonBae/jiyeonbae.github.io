@@ -81,7 +81,7 @@ permalink: /publications/
       <div class="pub-body">
         <h3 class="pub-title">Development of 3D Reconstruction and Object Recognition Model Based on Single Dataset</h3>
         <p class="pub-authors">Nahyuk Lee, Hannah Noh, <strong>Jiyeon Bae</strong>, Kyunghun Nam, Sanghyun Seo, and Kyunghyun Yoon</p>
-        <p class="pub-cite">Korea Multimedia Society Summer Conference (KMMS), 2020</p>
+        <p class="pub-cite">Korea Multimedia Society Summer Conference (KMMS), 2020 (orig. in Korean)</p>
         <div class="pub-tags"><span class="pub-tag t-cv">Computer Vision</span></div>
         <div class="pub-links">
           <a href="/kmms-2020.pdf" target="_blank" rel="noopener noreferrer">PDF</a>
