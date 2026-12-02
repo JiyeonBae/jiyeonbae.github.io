@@ -7,7 +7,7 @@ title: Jiyeon Bae
     <h2 class="block-title">About</h2>
     <div class="hero-bio">
       <p>Hi 👋&nbsp; I'm Jiyeon Bae, an M.S. student at <a href="https://www.snu.ac.kr/"><img class="inst-logo" src="/assets/institutions/snu.png" alt="" aria-hidden="true">Seoul National University</a>, advised by Prof. <a href="https://hcil.snu.ac.kr/people/jinwook-seo">Jinwook Seo</a> in the <a href="https://hcil.snu.ac.kr/">Human-Computer Interaction Lab</a>. I'm currently a Visiting Researcher at <a href="https://www.harvard.edu/"><img class="inst-logo inst-logo--harvard" src="/assets/institutions/harvard.png" alt="" aria-hidden="true">Harvard University</a> in the <a href="https://vcg.seas.harvard.edu/">Visual Computing Group</a>, led by Prof. <a href="https://seas.harvard.edu/person/hanspeter-pfister">Hanspeter Pfister</a>.</p>
-      <p>My research in human&ndash;computer interaction (HCI) explores how interactive systems can help people make sense of complex information, their own experiences, and AI behavior, and act on that understanding. Drawing on <strong>data visualization</strong> and <strong>human&ndash;AI interaction</strong>, I design and evaluate systems that support <strong>sensemaking and user agency</strong> by revealing patterns people might otherwise miss, enabling reflection, and helping people shape system behavior. I am particularly interested in how visual and interactive representations shape what people notice and understand.</p>
+      <p>My research in human&ndash;computer interaction (HCI) explores how people make sense of complex information, their own experiences, and AI behavior. Drawing on <strong>data visualization</strong> and <strong>human&ndash;AI interaction</strong>, I design and evaluate systems that reveal hidden patterns, support reflection, and give people control over system behavior. I am particularly interested in interactive representations that let people express their goals and inspect an AI system&rsquo;s interpretations. People could then revise these interpretations to guide how the system adapts as their needs change.</p>
     </div>
 
     <div class="flow" aria-label="Research approach: reveal, understand, shape">
@@ -82,7 +82,7 @@ title: Jiyeon Bae
         <div class="pub-body">
           <h3 class="pub-title">EgoMate: Egocentric Human-Robot Collaboration for Spoken Requests in Changing Shared Workspaces</h3>
           <p class="pub-authors">Chunggi Lee*, Florian Zogaj*, <strong>Jiyeon Bae</strong>, Jinwook Seo, and Hanspeter Pfister</p>
-          <p class="pub-cite">Under review at Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies (IMWUT) &middot; * Equal contribution</p>
+          <p class="pub-cite">Under review at Proc. ACM IMWUT, 2026 &middot; * Equal contribution</p>
           <div class="pub-tags"><span class="pub-tag t-hai">Human&ndash;AI Interaction</span><span class="pub-tag t-xr">XR &amp; Wearables</span></div>
         </div>
       </article>
@@ -93,9 +93,14 @@ title: Jiyeon Bae
         <div class="pub-body">
           <h3 class="pub-title">Beyond the Feed: Trajectory-Level Interaction for Understanding and Steering Recommendations Under Short-Term Sensitivity</h3>
           <p class="pub-authors">Sean Kim, Namhee Kim, <strong>Jiyeon Bae</strong>, Min Hyeong Kim, and Jinwook Seo</p>
-          <p class="pub-cite">Under review at ACM CHI Conference on Human Factors in Computing Systems (CHI), 2027</p>
+          <p class="pub-cite">Manuscript in preparation, 2026</p>
           <div class="pub-tags"><span class="pub-tag t-vis">Visualization</span><span class="pub-tag t-hai">Human&ndash;AI Interaction</span></div>
+          <div class="pub-links">
+            <a href="https://drive.google.com/file/d/18N5mdHpeW0Arz9_L2kM0ybzNC55VWYWt/view?usp=sharing" target="_blank" rel="noopener noreferrer">PDF</a>
+          </div>
+          {% comment %} The Beyond the Feed detail page is hidden for now. To bring it back, delete this comment line and the matching endcomment line below, and remove "published: false" from publications/beyond-the-feed.html.
           <a class="view-project" href="/publications/beyond-the-feed/">View Details <svg viewBox="0 0 256 256" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"></path></svg></a>
+          {% endcomment %}
         </div>
       </article>
       <article class="pub" data-tags="vis">
@@ -164,60 +169,6 @@ title: Jiyeon Bae
           </div>
         </div>
       </article>
-    </div>
-  </section>
-
-  <section class="block">
-    <h2 class="block-title">Research Experience</h2>
-    <div class="tl">
-      <div class="tl-item">
-        <div class="tl-main">
-          <p class="tl-title">Visiting Researcher</p>
-          <p class="tl-sub"><a href="https://vcg.seas.harvard.edu/">Visual Computing Group</a>, <span class="tl-org"><a href="https://www.harvard.edu/">Harvard University</a></span> &middot; Advisor: Prof. <a href="https://seas.harvard.edu/person/hanspeter-pfister">Hanspeter Pfister</a></p>
-        </div>
-        <p class="tl-date">Aug 2026 &ndash; Present</p>
-      </div>
-      <div class="tl-item">
-        <div class="tl-main">
-          <p class="tl-title">Graduate Researcher</p>
-          <p class="tl-sub"><a href="https://hcil.snu.ac.kr/">Human-Computer Interaction Lab</a>, <span class="tl-org">Seoul National University</span> &middot; Advisor: Prof. <a href="https://hcil.snu.ac.kr/people/jinwook-seo">Jinwook Seo</a></p>
-        </div>
-        <p class="tl-date">Sep 2025 &ndash; Present</p>
-      </div>
-      <div class="tl-item">
-        <div class="tl-main">
-          <p class="tl-title">Research Intern</p>
-          <p class="tl-sub"><a href="https://hcil.snu.ac.kr/">Human-Computer Interaction Lab</a>, <span class="tl-org">Seoul National University</span> &middot; Advisor: Prof. <a href="https://hcil.snu.ac.kr/people/jinwook-seo">Jinwook Seo</a></p>
-        </div>
-        <p class="tl-date">Dec 2024 &ndash; Aug 2025</p>
-      </div>
-      <div class="tl-item">
-        <div class="tl-main">
-          <p class="tl-title">Undergraduate Researcher</p>
-          <p class="tl-sub">Computer Graphics Lab, <span class="tl-org">Chung-Ang University</span> &middot; Advisor: Prof. <a href="https://scholar.google.com/citations?user=k1SL428AAAAJ&amp;hl=ko">Sanghyun Seo</a></p>
-        </div>
-        <p class="tl-date">Sep 2019 &ndash; Feb 2020</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="block">
-    <h2 class="block-title">Education</h2>
-    <div class="tl">
-      <div class="tl-item">
-        <div class="tl-main">
-          <p class="tl-title">M.S. in Artificial Intelligence</p>
-          <p class="tl-sub"><span class="tl-org">Seoul National University</span> &middot; Advisor: Prof. <a href="https://hcil.snu.ac.kr/people/jinwook-seo">Jinwook Seo</a> &middot; GPA 4.0 / 4.3</p>
-        </div>
-        <p class="tl-date">Sep 2025 &ndash; Present</p>
-      </div>
-      <div class="tl-item">
-        <div class="tl-main">
-          <p class="tl-title">B.S. in Engineering, School of Computer Art</p>
-          <p class="tl-sub"><span class="tl-org">Chung-Ang University</span> &middot; GPA 4.32 / 4.5 <span class="tl-note">(Summa Cum Laude)</span></p>
-        </div>
-        <p class="tl-date">Mar 2019 &ndash; Aug 2023</p>
-      </div>
     </div>
   </section>
 

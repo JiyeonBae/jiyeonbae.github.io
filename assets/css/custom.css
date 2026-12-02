@@ -120,9 +120,9 @@ a:hover { color: var(--accent-dk); text-decoration: underline; }
   color: var(--ink-500);
 }
 .sidebar-meta p { margin: 0; }
-.sidebar-email { margin-top: .35rem !important; font-size: .82rem; word-break: break-all; }
-.sidebar-email a { color: var(--ink-500); }
-.sidebar-email a:hover { color: var(--accent); }
+/* each affiliation is a pair: the role, then its address right under it in the usual link colour; a gap separates the pairs */
+.sidebar-meta .sidebar-email { margin-top: .05rem; font-size: .82rem; word-break: break-all; }
+.sidebar-meta .sidebar-email + p { margin-top: .7rem; }
 
 /* About prose (right column) */
 .hero-bio {
@@ -345,7 +345,7 @@ a:hover { color: var(--accent-dk); text-decoration: underline; }
 .pubs { display: flex; flex-direction: column; gap: 2rem; }
 .pub {
   display: grid;
-  grid-template-columns: 232px 1fr;
+  grid-template-columns: 218px 1fr;
   gap: 1.25rem;
   align-items: start;
 }
@@ -395,7 +395,7 @@ a:hover { color: var(--accent-dk); text-decoration: underline; }
 .pub-title, .poster-title {
   margin: 0 0 .35rem;
   font-weight: 600;
-  font-size: 1.15rem;
+  font-size: 1.08rem;
   line-height: 1.4;
   color: var(--ink-900);
 }
