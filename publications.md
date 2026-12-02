@@ -34,7 +34,7 @@ permalink: /publications/
       <div class="pub-body">
         <h3 class="pub-title">EgoMate: Egocentric Human-Robot Collaboration for Spoken Requests in Changing Shared Workspaces</h3>
         <p class="pub-authors">Chunggi Lee*, Florian Zogaj*, <strong>Jiyeon Bae</strong>, Jinwook Seo, and Hanspeter Pfister</p>
-        <p class="pub-cite">Under review at Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies (IMWUT) &middot; * Equal contribution</p>
+        <p class="pub-cite">Under review at Proc. ACM IMWUT, 2026 &middot; * Equal contribution</p>
         <div class="pub-tags"><span class="pub-tag t-hai">Human&ndash;AI Interaction</span><span class="pub-tag t-xr">XR &amp; Wearables</span></div>
       </div>
     </article>
@@ -45,9 +45,14 @@ permalink: /publications/
       <div class="pub-body">
         <h3 class="pub-title">Beyond the Feed: Trajectory-Level Interaction for Understanding and Steering Recommendations Under Short-Term Sensitivity</h3>
         <p class="pub-authors">Sean Kim, Namhee Kim, <strong>Jiyeon Bae</strong>, Min Hyeong Kim, and Jinwook Seo</p>
-        <p class="pub-cite">Under review at ACM CHI Conference on Human Factors in Computing Systems (CHI), 2027</p>
+        <p class="pub-cite">Manuscript in preparation, 2026</p>
         <div class="pub-tags"><span class="pub-tag t-vis">Visualization</span><span class="pub-tag t-hai">Human&ndash;AI Interaction</span></div>
+        <div class="pub-links">
+          <a href="https://drive.google.com/file/d/18N5mdHpeW0Arz9_L2kM0ybzNC55VWYWt/view?usp=sharing" target="_blank" rel="noopener noreferrer">PDF</a>
+        </div>
+        {% comment %} The Beyond the Feed detail page is hidden for now. To bring it back, delete this comment line and the matching endcomment line below, and remove "published: false" from publications/beyond-the-feed.html.
         <a class="view-project" href="/publications/beyond-the-feed/">View Details <svg viewBox="0 0 256 256" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"></path></svg></a>
+        {% endcomment %}
       </div>
     </article>
     <article class="pub" data-tags="vis">
