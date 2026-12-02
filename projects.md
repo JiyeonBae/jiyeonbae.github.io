@@ -19,7 +19,7 @@ permalink: /projects/
       <div class="pub-body">
         <p class="pub-venue">Apr &ndash; Jun 2026</p>
         <h3 class="poster-title"><a class="title-link" href="/projects/rolecast/">RoleCast: Multi-Agent Feedback for Broadcast Planning</a></h3>
-        <p class="pub-authors">Built a multi-agent system for checklist-based critique and conflict mediation across broadcast production roles, grounded in <a href="https://www.imbc.com/">MBC</a> data via dense/BM25 retrieval and evaluated with five experts. Ranked first among 19 teams in the course project.</p>
+        <p class="pub-authors">Built a multi-agent system for checklist-based critique and conflict mediation across broadcast production roles, grounded in <a href="https://www.imbc.com/">MBC</a> data via dense/BM25 retrieval and evaluated with five experts.</p>
         <a class="view-project" href="/projects/rolecast/">View Project <svg viewBox="0 0 256 256" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"></path></svg></a>
       </div>
     </article>
@@ -122,7 +122,7 @@ permalink: /projects/
     <article class="pub">
       <div class="pub-thumb">
         <button type="button" class="gallery-open" data-gallery="/project/msc-1.jpg /project/msc-2.jpg /project/msc-3.jpg /project/msc-4.jpg" aria-label="View 4 photos of the Raspberry Pi Camera">
-          <img src="/project/msc.png" alt="">
+          <img src="/project/camera-back.jpg" alt="">
           <span class="gallery-count" aria-hidden="true">
             <svg viewBox="0 0 256 256" width="12" height="12" fill="currentColor"><path d="M216,40H72A16,16,0,0,0,56,56V72H40A16,16,0,0,0,24,88V200a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16V184h16a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM184,200H40V88H184Zm32-32H200V88a16,16,0,0,0-16-16H72V56H216Z"></path></svg>4
           </span>
