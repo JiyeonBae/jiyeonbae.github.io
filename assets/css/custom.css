@@ -862,6 +862,11 @@ a:hover { color: var(--accent-dk); text-decoration: underline; }
   .tree * { animation: none !important; stroke-dashoffset: 0 !important; transform: none !important; }
 }
 
+/* Projects page: group names under the page title. Quieter than the project titles below them (a label for the group, not a headline), with the same soft-blue bar as the section headings on detail pages */
+.proj-group { position: relative; margin: 3rem 0 1.25rem; font-size: 1.1rem; font-weight: 500; line-height: 1.4; color: var(--ink-500); }
+.proj-group::before { content: ""; position: absolute; left: -.9rem; top: .12em; bottom: .12em; width: .28rem; border-radius: 999px; background: #b9d6f2; }
+.block-title + .proj-group { margin-top: 0; }
+
 /* phones: stack Projects thumbnails above the text like Publications */
 @media (max-width: 640px) {
   #projects .pub, .proj-list .pub { grid-template-columns: 1fr; }
