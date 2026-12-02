@@ -70,9 +70,12 @@ title: Jiyeon Bae
         <div class="pub-body">
           <h3 class="pub-title">MyMuse: A Personal Museum for Post-Visit Inquiry and Reflection</h3>
           <p class="pub-authors"><strong>Jiyeon Bae</strong>, Chunggi Lee, Jinwook Seo, and Hanspeter Pfister</p>
-          <p class="pub-cite">Under review at ACM CHI Conference on Human Factors in Computing Systems (CHI), 2027</p>
+          <p class="pub-cite">arXiv preprint, 2026</p>
           <div class="pub-tags"><span class="pub-tag t-vis">Visualization</span><span class="pub-tag t-hai">Human&ndash;AI Interaction</span></div>
-          <a class="view-project" href="/publications/mymuse/">View Details <svg viewBox="0 0 256 256" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"></path></svg></a>
+          <div class="pub-links">
+            <a href="https://arxiv.org/pdf/2611.32169" target="_blank" rel="noopener noreferrer">PDF</a>
+            <a href="https://arxiv.org/abs/2611.32169" target="_blank" rel="noopener noreferrer">arXiv</a>
+          </div>
         </div>
       </article>
       <article class="pub" data-tags="hai xr">
