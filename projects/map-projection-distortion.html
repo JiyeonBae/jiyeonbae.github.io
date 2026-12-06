@@ -1,0 +1,118 @@
+---
+layout: default
+title: "Map Projection Distortion | Jiyeon Bae"
+permalink: /projects/map-projection-distortion/
+---
+
+<article class="project-detail">
+  <a class="back-link" href="/projects/">&larr; Projects</a>
+
+  <h1 class="pd-title">Map Projection Distortion: Reading Point Clusters with Tissot&rsquo;s Indicatrix</h1>
+  <p class="pd-meta">An interactive tool that shows how each map projection stretches area and shape, so that clusters of points on a map are not misread.</p>
+  <dl class="pd-facts">
+    <dt>Period</dt>
+    <dd>Nov 2025</dd>
+    <dt>Role</dt>
+    <dd>Designer &nbsp;&middot;&nbsp; Developer (individual project)</dd>
+    <dt>Built with</dt>
+    <dd>React &nbsp;&middot;&nbsp; D3 (d3-geo, d3-geo-projection) &nbsp;&middot;&nbsp; Vite</dd>
+  </dl>
+
+  <div class="pd-gallery pd-gallery--natural pd-gallery--plain" style="grid-template-columns: 1fr;">
+    <button type="button" class="gallery-open" data-gallery="/project/tissot-grid.jpg /project/tissot-single.jpg" data-start="0" aria-label="Enlarge the comparison grid of three species on three map projections">
+      <img src="/project/tissot-grid.jpg" width="2000" height="1431" alt="A grid of nine world maps. Rows are three species: giant squid, Indo-Pacific bottlenose dolphin and capybara. Columns are three projections: Mercator, Gall-Peters and Natural Earth. Each map shows the species&rsquo; sightings as red points and a regular grid of blue ellipses whose size and shape change with the projection. A short note above each map names the main distortion, for example &ldquo;High-latitude inflation, dispersed appearance&rdquo;.">
+    </button>
+  </div>
+
+  <h2 class="pd-heading">Overview</h2>
+  <p><strong>Motivation.</strong> The Earth&rsquo;s curved surface cannot be flattened without distortion, so every map projection changes area, shape or distance somewhere. When points are plotted on a map, that distortion changes how dense, how spread out and what shape a cluster appears to be. A pattern a reader sees may come from the projection and not from the data.</p>
+  <p><strong>Approach.</strong> I built a tool that draws <strong>Tissot&rsquo;s indicatrix</strong> over the map. Small circles of equal size on the globe become ellipses on the map, and their size and shape show the distortion at each place. The tool plots three species-occurrence datasets on three projections, so the same points can be compared under each one.</p>
+  <p><strong>Outcome.</strong> A working web tool with a 3&nbsp;&times;&nbsp;3 comparison grid and a single view that reports the exact distortion at any indicatrix. I made it as an individual assignment in the Information Visualization and Visual Analytics course at Seoul National University.</p>
+
+  <h2 class="pd-heading">My Role</h2>
+  <ul>
+    <li><strong>Designer:</strong> chose the analytic task and the three projections, and designed the two views, the encoding of distortion and the annotations</li>
+    <li><strong>Developer:</strong> implemented the distortion calculation, the maps and the interactions in React and D3</li>
+  </ul>
+
+  <h2 class="pd-heading">Task, Data and Projections</h2>
+  <p>The task is <strong>point cluster identification</strong>: deciding whether a group of points is a real concentration. Density is a number of points per unit of area, so area is the property that matters most for this task. A projection that inflates area makes points look sparser than they are, and comparing clusters in different regions needs correct area ratios.</p>
+  <p>The points are species sightings from GBIF, chosen to cover three kinds of distribution: the giant squid (sparse and worldwide), the Indo-Pacific bottlenose dolphin (along coasts) and the capybara (one dense cluster in South America).</p>
+  <table class="pd-table pd-table--plain">
+    <thead>
+      <tr>
+        <th scope="col">Projection</th>
+        <th scope="col">What it preserves</th>
+        <th scope="col">What it distorts</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Mercator</th>
+        <td>Local shape and angles</td>
+        <td>Area, which grows quickly toward the poles</td>
+      </tr>
+      <tr>
+        <th scope="row">Gall&ndash;Peters</th>
+        <td>Area ratios everywhere</td>
+        <td>Shape, stretched vertically near the equator and flattened near the poles</td>
+      </tr>
+      <tr>
+        <th scope="row">Natural Earth</th>
+        <td>Neither exactly</td>
+        <td>A moderate amount of both</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="pd-heading">How the Distortion Is Computed</h2>
+  <table class="pd-table pd-table--plain">
+    <thead>
+      <tr>
+        <th scope="col">Step</th>
+        <th scope="col">What happens</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">1. Sample</th>
+        <td>Locations are placed on a regular grid between 80&deg;S and 80&deg;N, at a spacing the user sets from 15&deg; to 60&deg;. The poles are left out because the calculation is unstable there</td>
+      </tr>
+      <tr>
+        <th scope="row">2. Linearize</th>
+        <td>At each location the projection is approximated by its Jacobian, estimated with finite differences over a step of 0.001&deg;</td>
+      </tr>
+      <tr>
+        <th scope="row">3. Decompose</th>
+        <td>The eigenvalues of the resulting metric give the two axes of the ellipse, <em>a</em> and <em>b</em>, and its orientation</td>
+      </tr>
+      <tr>
+        <th scope="row">4. Read</th>
+        <td>Area distortion is <em>a</em>&nbsp;&times;&nbsp;<em>b</em>, which is 1 where area is preserved. Shape distortion is <em>a</em>&nbsp;/&nbsp;<em>b</em>, which is 1 where angles are preserved</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="pd-fig-title">Reading one location</p>
+  <div class="pd-gallery pd-gallery--natural pd-gallery--plain" style="grid-template-columns: 1fr;">
+    <button type="button" class="gallery-open" data-gallery="/project/tissot-grid.jpg /project/tissot-single.jpg" data-start="1" aria-label="Enlarge the single view of the dolphin data on the Gall-Peters projection">
+      <img src="/project/tissot-single.jpg" width="2000" height="1347" loading="lazy" alt="The single view showing Indo-Pacific bottlenose dolphin sightings on the Gall-Peters projection. Blue ellipses of equal area cover the map: tall near the equator and flat near the poles. A tooltip on the ellipse at 150 degrees east, 10 degrees north reads Area 1.000 times (preserved) and Shape 1.940 (distorted).">
+    </button>
+  </div>
+  <p class="pd-fig-caption">On the equal-area Gall&ndash;Peters projection, the indicatrix at 150&deg;E, 10&deg;N reads area 1.000 and shape 1.940. Area is kept exactly while the shape is stretched to almost twice as tall as it is wide.</p>
+
+  <h2 class="pd-heading">Design Decisions</h2>
+  <ul>
+    <li><strong>Distortion shown everywhere.</strong> The indicatrices sit on a grid that does not depend on the data. A reader sees how the projection behaves across the whole map, including places with no points, and can set the density of points against the ellipses beside them.</li>
+    <li><strong>Geometry, not color.</strong> The axes of an ellipse already carry both area and shape distortion, so all ellipses share one blue. Color is kept for the data: the red points stay the strongest signal.</li>
+    <li><strong>Two views.</strong> The grid shows all nine combinations of species and projection at once for comparison. Clicking a cell opens it as a larger single view, where hovering an ellipse gives its location and its exact area and shape values.</li>
+    <li><strong>A note on every map.</strong> Each combination carries one line that names its main effect, such as &ldquo;High-latitude inflation, dispersed appearance&rdquo; for the giant squid on Mercator, to connect the ellipses to what happens to the points.</li>
+  </ul>
+
+  <h2 class="pd-heading">Outputs</h2>
+  <ul>
+    <li><strong>Tool.</strong> A web application in React and D3 with the comparison grid, the single view, and controls for the spacing and size of the indicatrices.</li>
+    <li><strong>Report.</strong> A four-page report on the task, the design and its justification.</li>
+  </ul>
+</article>
+
+<script src="/assets/js/gallery.js?v={{ site.time | date: '%s' }}"></script>
