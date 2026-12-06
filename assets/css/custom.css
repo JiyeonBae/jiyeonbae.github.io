@@ -880,6 +880,9 @@ a:hover { color: var(--accent-dk); text-decoration: underline; }
 a:has(> .inst-logo) { white-space: nowrap; } /* keep the logo on the same line as the name */
 /* About intro: the universities, people and labs named there are set a little heavier than the text. People and labs use the site's darkest text colour (as in titles); each university uses the colour of its logo */
 .hero-bio a, .hero-bio a:hover { font-weight: 600; color: var(--ink-900); }
+/* people and labs: marked as links by a thin underline that turns into the wave on hover; labs in regular weight */
+.hero-bio a:not(.inst-name) { font-weight: 400; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--ink-400); text-underline-offset: .22em; }
+.hero-bio a.person-name { font-weight: 600; } /* advisors stay a little heavier, like the universities */
 .hero-bio a.inst-name--snu, .hero-bio a.inst-name--snu:hover { color: #003380; }
 .hero-bio a.inst-name--harvard, .hero-bio a.inst-name--harvard:hover { color: #a51c30; }
 /* hover: a wavy underline in the link's own colour instead of the usual straight one. It is drawn as a repeating
