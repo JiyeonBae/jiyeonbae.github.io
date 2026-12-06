@@ -345,7 +345,7 @@ a:hover { color: var(--accent-dk); text-decoration: underline; }
 .pubs { display: flex; flex-direction: column; gap: 2rem; }
 .pub {
   display: grid;
-  grid-template-columns: 218px 1fr;
+  grid-template-columns: 236px 1fr; /* as wide as it can be without wrapping the longest author line on Home */
   gap: 1.25rem;
   align-items: start;
 }
@@ -354,7 +354,7 @@ a:hover { color: var(--accent-dk); text-decoration: underline; }
   border-radius: .5rem;
   border: 1px solid var(--line);
   background: #fff;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 10; /* most teaser figures are wide, so a wide frame leaves less empty space above and below them */
   padding: .3rem;
 }
 .pub-thumb img {
@@ -778,6 +778,8 @@ a:hover { color: var(--accent-dk); text-decoration: underline; }
   .pd-table:not(.pd-table--data) tbody th, .pd-table:not(.pd-table--data) td { display: block; width: auto; padding: 0; border: 0; white-space: normal; }
   .pd-table:not(.pd-table--data) td { margin-top: .35rem; padding-left: calc(2.1rem + .75rem); }
   .pd-table.pd-table--plain:not(.pd-table--data) td { padding-left: 0; } /* no icon to line up with */
+  /* a third column has no header beside it once the cells are stacked, so its name is repeated in front of the value */
+  .pd-table:not(.pd-table--data) td[data-label]::before { content: attr(data-label) ": "; font-weight: 600; color: var(--ink-900); }
   /* a highlighted row is tinted as one block once its cells are stacked */
   .pd-table:not(.pd-table--data) tr.is-key { background: #f6f9fd; }
   .pd-table:not(.pd-table--data) tr.is-key > * { background: none; }

@@ -16,8 +16,8 @@ permalink: /publications/
   </div>
   <div class="pubs">
     <article class="pub" data-tags="vis hai">
-      <div class="pub-thumb pub-thumb--bleed">
-        <img src="/mymuse.png" alt="paper teaser" onerror="this.style.display='none'">
+      <div class="pub-thumb">
+        <img src="/mymuse.jpg" alt="paper teaser" onerror="this.style.display='none'">
       </div>
       <div class="pub-body">
         <h3 class="pub-title">MyMuse: A Personal Museum for Post-Visit Inquiry and Reflection</h3>
