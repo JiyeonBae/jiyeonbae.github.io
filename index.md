@@ -132,7 +132,7 @@ title: Jiyeon Bae
           <p class="pub-cite">Korea Multimedia Society Summer Conference (KMMS), 2020 (orig. in Korean)</p>
           <div class="pub-tags"><span class="pub-tag t-cv">Computer Vision</span></div>
           <div class="pub-links">
-            <a href="/kmms-2020.pdf" target="_blank" rel="noopener noreferrer">PDF</a>
+            <a href="https://drive.google.com/file/d/1cBtNJCgCAD-I3O6cYeACAC_LpU5bH8xM/view?usp=drive_link" target="_blank" rel="noopener noreferrer">PDF</a>
           </div>
         </div>
       </article>
