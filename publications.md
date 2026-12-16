@@ -48,7 +48,7 @@ permalink: /publications/
       <div class="pub-body">
         <h3 class="pub-title">Beyond the Feed: Trajectory-Level Interaction for Understanding and Steering Recommendations Under Short-Term Sensitivity</h3>
         <p class="pub-authors">Sean Kim, Namhee Kim, <strong>Jiyeon Bae</strong>, Min Hyeong Kim, and Jinwook Seo</p>
-        <p class="pub-cite">Manuscript in preparation, 2026</p>
+        <p class="pub-cite">Unpublished manuscript, 2026</p>
         <div class="pub-tags"><span class="pub-tag t-vis">Visualization</span><span class="pub-tag t-hai">Human&ndash;AI Interaction</span></div>
         <div class="pub-links">
           <a href="https://drive.google.com/file/d/18N5mdHpeW0Arz9_L2kM0ybzNC55VWYWt/view?usp=sharing" target="_blank" rel="noopener noreferrer">PDF</a>
