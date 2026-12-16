@@ -1,0 +1,73 @@
+---
+layout: default
+title: "Anthropomorphic Cats | Jiyeon Bae"
+permalink: /projects/anthropomorphic-cats/
+---
+
+<article class="project-detail">
+  <a class="back-link" href="/projects/">&larr; Projects</a>
+
+  <h1 class="pd-title">Anthropomorphic Cats: Seven Decades of Cat Characters in US and Japanese Animation</h1>
+  <p class="pd-meta">An interactive visualization of how human-like animated cat characters became, from the 1950s to the 2010s.</p>
+  <dl class="pd-facts">
+    <dt>Period</dt>
+    <dd>Nov 2019 &ndash; Dec 2019</dd>
+    <dt>Role</dt>
+    <dd>Lead Programmer &nbsp;&middot;&nbsp; Data Collection &nbsp;&middot;&nbsp; Data Analysis</dd>
+    <dt>Built with</dt>
+    <dd>Processing &nbsp;&middot;&nbsp; Excel &nbsp;&middot;&nbsp; After Effects</dd>
+  </dl>
+
+  <div class="pd-video">
+    <iframe src="https://www.youtube-nocookie.com/embed/WdNmFD3juoE?rel=0" title="Anthropomorphic Cats demo video" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div>
+
+  <h2 class="pd-heading">Overview</h2>
+  <p><strong>Motivation.</strong> We asked how human-like cat characters in animation have become over time, and whether the United States and Japan differ.</p>
+  <p><strong>Approach.</strong> Our 5-person team archived <strong>600 animations</strong> (389 from the US, 211 from Japan), about 1,000 hours of footage, and coded <strong>525 leading and supporting cat characters</strong> for four traits: walking on two legs, using language, wearing clothes, and having human body parts. We then visualized the trends by decade and by country.</p>
+  <p><strong>Outcome.</strong> The piece has two views. Collage shows appearance, and Shadow shows behavior.</p>
+
+  <h2 class="pd-heading">My Role</h2>
+  <ul>
+    <li><strong>Data collection and coding:</strong> collected the animations and recorded each character&rsquo;s traits as 0 or 1 in Excel, grouped by decade and country</li>
+    <li><strong>Analysis:</strong> computed frequencies and totals for each trait to find trends across decades and between the two countries</li>
+    <li><strong>Visualization:</strong> as lead programmer, implemented the Collage view in Processing, which shows eyebrows, hair, fingers, and clothing by decade, with the decade slider and the side-by-side comparison of the US and Japan</li>
+  </ul>
+
+  <h2 class="pd-heading">How the Visualization Works</h2>
+  <table class="pd-table pd-table--plain">
+    <thead>
+      <tr>
+        <th scope="col">View</th>
+        <th scope="col">Shows</th>
+        <th scope="col">Encoding</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Collage</th>
+        <td>Appearance (eyebrows, hair, fingers, clothes)</td>
+        <td data-label="Encoding">Each trait is a symbolic image whose size and position follow that decade&rsquo;s values</td>
+      </tr>
+      <tr>
+        <th scope="row">Shadow</th>
+        <td>Behavior (bipedalism, language use)</td>
+        <td data-label="Encoding">A shadow animation in which posture shows bipedalism and opacity shows language use</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="pd-heading">System Pipeline</h2>
+  <ol>
+    <li><strong>Collect.</strong> 600 animations from 1950 to 2019, 59,824 minutes in total.</li>
+    <li><strong>Code.</strong> 525 characters and four traits each, 2,100 binary values.</li>
+    <li><strong>Aggregate.</strong> Frequencies and totals by decade and country.</li>
+    <li><strong>Map.</strong> Processing&rsquo;s <code>map()</code> function turns each value into the size and position of an image.</li>
+    <li><strong>Explore.</strong> Moving the slider from the 1950s to the 2010s updates both countries at once, so the same decade can be compared side by side.</li>
+  </ol>
+
+  <h2 class="pd-heading">Outputs</h2>
+  <ul>
+    <li><strong>Demo video.</strong> <a href="https://youtu.be/WdNmFD3juoE" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></li>
+  </ul>
+</article>
