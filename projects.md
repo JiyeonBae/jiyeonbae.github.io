@@ -91,6 +91,18 @@ permalink: /projects/
         <a class="view-project" href="/projects/sisyphus/">View Project <svg viewBox="0 0 256 256" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"></path></svg></a>
       </div>
     </article>
+    <article class="pub">
+      <div class="pub-thumb">
+        <button type="button" class="gallery-open" data-gallery="youtube:OFZnkh9u8HI" aria-label="Play the teaser video of the Unreal Engine level">
+          <img src="/project/ue-level-thumb.jpg" alt="">
+        </button>
+      </div>
+      <div class="pub-body">
+        <p class="pub-venue">May 2021</p>
+        <h4 class="poster-title">3D Level Design in Unreal Engine<span class="pub-links title-links"><a href="https://youtu.be/OFZnkh9u8HI" target="_blank" rel="noopener noreferrer">Video</a></span></h4>
+        <p class="pub-authors">Designed a palace level on my own in Unreal Engine, inspired by the 2019 film Aladdin, with a fountain plaza, a park, and a tiled courtyard. Shaped the gardens with landscape sculpting and foliage painting.</p>
+      </div>
+    </article>
     {% comment %} Teddy is hidden for now: it has no image or video yet. To bring it back, delete this comment line and the matching endcomment line below, and remove "published: false" from projects/teddy.html.
     <article class="pub">
       <div class="pub-thumb">
@@ -115,7 +127,7 @@ permalink: /projects/
       </div>
       <div class="pub-body">
         <p class="pub-venue">Nov &ndash; Dec 2019</p>
-        <h4 class="poster-title"><a class="title-link" href="/projects/anthropomorphic-cats/">Anthropomorphic Cats: Seven Decades of Cat Characters in US and Japanese Animation</a></h4>
+        <h4 class="poster-title"><a class="title-link" href="/projects/anthropomorphic-cats/">Anthropomorphic Cats: Visualizing Cat Characters in US and Japanese Animation</a></h4>
         <p class="pub-authors">Labeled 525 cat characters from 600 US and Japanese animations for four human-like traits, and as lead programmer built the interactive view of how they changed from the 1950s to the 2010s.</p>
         <a class="view-project" href="/projects/anthropomorphic-cats/">View Project <svg viewBox="0 0 256 256" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"></path></svg></a>
       </div>
